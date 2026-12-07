@@ -581,5 +581,4 @@ body:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 680px), (max-width: 1024px) and (pointer: coarse) {
   .track { gap: 0; }
   .cover { flex-basis: 100%; }
-  .cover img { object-fit: contain; }
 }
