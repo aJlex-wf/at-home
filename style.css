@@ -577,3 +577,9 @@ body:has(.viewer[open]) { overflow: hidden; }
   .studio { grid-template-columns: 1fr; grid-template-areas: "copy" "images"; }
   .studio h2 { font-size: clamp(38px, 10.5vw, 63px); }
 }
+
+@media (max-width: 680px), (max-width: 1024px) and (pointer: coarse) {
+  .track { gap: 0; }
+  .cover { flex-basis: 100%; }
+  .cover img { object-fit: contain; }
+}
