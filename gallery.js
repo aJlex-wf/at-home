@@ -24,6 +24,7 @@ if (track) {
   forward.addEventListener('click', () => scrollTrack(1));
 
   document.addEventListener('keydown', (event) => {
+    if (track.getBoundingClientRect().bottom < 100 || document.querySelector('.mobile-menu[open]')) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
@@ -31,6 +32,27 @@ if (track) {
     }
   });
 }
+
+const header = document.querySelector('.site-header');
+
+function updateHeader() {
+  header.classList.toggle('is-scrolled', window.scrollY > 66);
+}
+
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('pageshow', updateHeader);
+
+const menu = header.querySelector('.mobile-menu');
+menu?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+menu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => { menu.open = false; });
+});
 
 const viewer = document.querySelector('.viewer');
 const image = viewer.querySelector('img');
@@ -45,7 +67,8 @@ function showPhoto(index) {
   const photo = photos[current];
   image.src = photo.href;
   image.alt = photo.querySelector('img')?.alt || photo.textContent;
-  caption.textContent = (current + 1) + ' / ' + photos.length;
+  const count = (current + 1) + ' / ' + photos.length;
+  caption.textContent = photo.querySelector('img') ? image.alt + ' · ' + count : count;
 }
 
 for (const link of document.querySelectorAll('.cover, .photo')) {
@@ -61,7 +84,7 @@ for (const link of document.querySelectorAll('.cover, .photo')) {
   });
 }
 
-viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+viewer.querySelector('.close, .dismiss').addEventListener('click', () => viewer.close());
 viewer.querySelector('.previous').addEventListener('click', () => showPhoto(current - 1));
 viewer.querySelector('.next').addEventListener('click', () => showPhoto(current + 1));
 viewer.addEventListener('keydown', (event) => {
