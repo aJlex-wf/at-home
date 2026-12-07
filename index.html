@@ -3,187 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Портфолио студии дизайна жилых и коммерческих интерьеров.">
-  <meta name="theme-color" content="#26221e">
+  <meta name="description" content="Фотогалерея проектов студии дизайна интерьеров at home.">
   <title>at home — студия дизайна интерьеров</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="gallery.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=portfolio">
+  <script src="gallery.js?v=portfolio" defer></script>
 </head>
-<body id="top" class="home-page">
-  
-<header class="site-header">
-  <a class="brand" href="#top">at <span>home</span></a>
-  <nav class="desktop-nav" aria-label="Основное меню"><a href="#projects">Проекты</a><a href="#commercial">Ресторан</a><a href="#residential">Квартира</a><a href="#details">Детали</a><a href="#studio">О студии</a></nav>
-  <details class="mobile-menu">
-    <summary>Меню <span aria-hidden="true">＋</span></summary>
-    <nav aria-label="Мобильное меню"><a href="#projects">Проекты</a><a href="#commercial">Ресторан</a><a href="#residential">Квартира</a><a href="#details">Детали</a><a href="#studio">О студии</a></nav>
-  </details>
-</header>
+<body class="home">
+  <header class="site-header"><a class="brand" href="index.html" aria-label="at home — главная">at <span>home</span></a></header>
   <main>
-  <section class="showcase" aria-label="Галерея избранных интерьеров">
-    <div class="stage">
-        
-      <figure class="slide is-active" style="--crop-y: 59%" aria-hidden="false" data-title="Квартира «Шоколад»" data-category="Жилой интерьер" data-project="flat.html" data-note="Тёплое дерево, мягкий свет и спокойные оттенки.">
-        <img src="assets/flat-5.webp" fetchpriority="high" alt="Спальня — Квартира «Шоколад»">
-      </figure>
-      <figure class="slide" style="--crop-y: 58%" aria-hidden="true" data-title="Ресторан Veranda" data-category="Коммерческий интерьер" data-project="veranda.html" data-note="Мягкий свет над столиками и глубокие оттенки дерева.">
-        <img data-src="assets/veranda-1.webp" alt="Основной зал — Ресторан Veranda">
-      </figure>
-      <figure class="slide" style="--crop-y: 64%" aria-hidden="true" data-title="Квартира «Шоколад»" data-category="Жилой интерьер" data-project="flat.html" data-note="Тёплое дерево, мягкий свет и спокойные оттенки.">
-        <img data-src="assets/flat-1.webp" alt="Кухня-гостиная — Квартира «Шоколад»">
-      </figure>
-      <figure class="slide" style="--crop-y: 59%" aria-hidden="true" data-title="Ресторан Veranda" data-category="Коммерческий интерьер" data-project="veranda.html" data-note="Мягкий свет над столиками и глубокие оттенки дерева.">
-        <img data-src="assets/veranda-6.webp" alt="Зона с диванами — Ресторан Veranda">
-      </figure>
-      <figure class="slide" style="--crop-y: 56%" aria-hidden="true" data-title="Квартира «Шоколад»" data-category="Жилой интерьер" data-project="flat.html" data-note="Тёплое дерево, мягкий свет и спокойные оттенки.">
-        <img data-src="assets/flat-7.webp" alt="Рабочее место у окна — Квартира «Шоколад»">
-      </figure>
-      <figure class="slide" style="--crop-y: 70%" aria-hidden="true" data-title="Ресторан Veranda" data-category="Коммерческий интерьер" data-project="veranda.html" data-note="Мягкий свет над столиками и глубокие оттенки дерева.">
-        <img data-src="assets/veranda-2.webp" alt="Дегустационный зал — Ресторан Veranda">
-      </figure>
+  <section class="showcase" aria-label="Проекты at home">
+    <div class="track" id="project-track"><a href="flat.html" class="cover" data-gallery="flat" aria-label="Квартира «Шоколад» — открыть галерею"><img src="assets/651321.webp" width="1537" height="2200" alt="Квартира «Шоколад»" fetchpriority="high" decoding="async"></a>
+<a href="veranda.html" class="cover" data-gallery="veranda" aria-label="Ресторан Veranda — открыть галерею"><img src="assets/651338.webp" width="1650" height="2200" alt="Ресторан Veranda" loading="lazy" decoding="async"></a>
+<a href="chalet.html" class="cover" data-gallery="chalet" aria-label="Загородное шале — открыть галерею"><img src="assets/651381.webp" width="1488" height="2200" alt="Загородное шале" loading="lazy" decoding="async"></a>
+<a href="castle.html" class="cover" data-gallery="castle" aria-label="Загородный замок — открыть галерею"><img src="assets/651364.webp" width="2200" height="1237" alt="Загородный замок" loading="lazy" decoding="async"></a>
+<a href="spa.html" class="cover" data-gallery="spa" aria-label="Спа-интерьер — открыть галерею"><img src="assets/651249.webp" width="1585" height="2200" alt="Спа-интерьер" loading="lazy" decoding="async"></a>
+<a href="hotel.html" class="cover" data-gallery="hotel" aria-label="Интерьер отеля — открыть галерею"><img src="assets/651300.webp" width="1585" height="2200" alt="Интерьер отеля" loading="lazy" decoding="async"></a>
+<a href="bakery.html" class="cover" data-gallery="bakery" aria-label="Хлебная мануфактура — открыть галерею"><img src="assets/651356.webp" width="1622" height="2200" alt="Хлебная мануфактура" loading="lazy" decoding="async"></a></div>
+    <div class="track-controls" hidden>
+      <button class="icon" type="button" data-step="-1" aria-controls="project-track" aria-label="Предыдущий проект">←</button>
+      <button class="icon" type="button" data-step="1" aria-controls="project-track" aria-label="Следующий проект">→</button>
     </div>
-    <div class="gallery-bar">
-      <div class="slide-info" aria-live="polite">
-        <p class="label">Жилой интерьер</p>
-        <p class="slide-note">Тёплое дерево, мягкий свет и спокойные оттенки.</p>
-        <h1><a href="flat.html">Квартира «Шоколад» <span aria-hidden="true">↗</span></a></h1>
-      </div>
-      <div class="slide-picker" aria-label="Выбор кадра" hidden></div>
-      <a class="gallery-index text-link" href="#projects">Все проекты <span aria-hidden="true">↓</span></a>
-      <div class="slide-controls" hidden>
-        <button type="button" class="round" data-step="-1" aria-label="Предыдущий кадр">←</button>
-        <span class="slide-count"><span>01</span> / 06</span>
-        <button type="button" class="round" data-step="1" aria-label="Следующий кадр">→</button>
-      </div>
-    </div>
-    <div class="progress" aria-hidden="true"><span></span></div>
   </section>
-
-    <section class="collection shell" id="projects" aria-labelledby="projects-title">
-      <h2 class="section-title" id="projects-title">Избранные интерьеры</h2>
-      <div class="tiles tiles-editorial">
-      <article class="tile tile-wide">
-        <a href="flat.html#frame-1">
-          <div class="tile-image"><img src="assets/flat-1.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Кухня-гостиная</h3>
-        </a>
-        <p>Деревянные фасады и мягкая подсветка рабочей зоны.</p>
-        <p class="label">Квартира «Шоколад»</p>
-      </article>
-      <article class="tile">
-        <a href="veranda.html#frame-2">
-          <div class="tile-image"><img src="assets/veranda-2.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Дегустационный зал</h3>
-        </a>
-        <p>Отдельный стол в тёплом свете подвесных светильников.</p>
-        <p class="label">Ресторан Veranda</p>
-      </article>
-      <article class="tile">
-        <a href="flat.html#frame-5">
-          <div class="tile-image"><img src="assets/flat-5.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Спальня</h3>
-        </a>
-        <p>Спокойные серо-бежевые оттенки и мягкий свет у кровати.</p>
-        <p class="label">Квартира «Шоколад»</p>
-      </article>
-      <article class="tile">
-        <a href="flat.html#frame-7">
-          <div class="tile-image"><img src="assets/flat-7.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Место у окна</h3>
-        </a>
-        <p>Рабочий стол получает дневной свет.</p>
-        <p class="label">Квартира «Шоколад»</p>
-      </article>
-      <article class="tile">
-        <a href="veranda.html#frame-3">
-          <div class="tile-image"><img src="assets/veranda-3.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Зеркало и фактура</h3>
-        </a>
-        <p>Круглое зеркало на тёмной рельефной стене.</p>
-        <p class="label">Ресторан Veranda</p>
-      </article>
-      <article class="tile tile-wide">
-        <a href="veranda.html#frame-6">
-          <div class="tile-image"><img src="assets/veranda-6.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Ресторан Veranda</h3>
-        </a>
-        <p>Мягкие диваны, тёмное дерево и приглушённый вечерний свет.</p>
-        <p class="label">Ресторан Veranda</p>
-      </article></div>
-    </section>
-    <section class="photo-story" aria-label="Вечер в Veranda">
-      <a href="veranda.html#frame-1">
-        <img src="assets/veranda-1.webp" alt="" loading="lazy">
-        <div class="story-caption"><h2>Вечер в Veranda <span aria-hidden="true">↗</span></h2><p>Мягкий свет над столиками и тёмное дерево в основном зале ресторана.</p></div>
-      </a>
-    </section>
-    <section class="collection shell" id="commercial" aria-labelledby="commercial-title">
-      <h2 class="section-title" id="commercial-title">Коммерческий интерьер</h2>
-      <div class="tiles tiles-pair">
-      <article class="tile">
-        <a href="veranda.html#frame-1">
-          <div class="tile-image"><img src="assets/veranda-1.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Основной зал</h3>
-        </a>
-        <p>Столики вдоль стены объединены мягкой посадкой.</p>
-        <p class="label">Ресторан Veranda</p>
-      </article>
-      <article class="tile">
-        <a href="veranda.html#frame-6">
-          <div class="tile-image"><img src="assets/veranda-6.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Зона с диванами</h3>
-        </a>
-        <p>Рассадка вокруг небольших столов.</p>
-        <p class="label">Ресторан Veranda</p>
-      </article></div>
-    </section>
-    <section class="photo-story" aria-label="Дневной свет">
-      <a href="flat.html#frame-7">
-        <img src="assets/flat-7.webp" alt="" loading="lazy">
-        <div class="story-caption"><h2>Дневной свет <span aria-hidden="true">↗</span></h2><p>Рабочий стол у окна в квартире «Шоколад».</p></div>
-      </a>
-    </section>
-    <section class="collection shell" id="residential" aria-labelledby="residential-title">
-      <h2 class="section-title" id="residential-title">Жилой интерьер</h2>
-      <div class="tiles tiles-triple">
-      <article class="tile">
-        <a href="flat.html#frame-1">
-          <div class="tile-image"><img src="assets/flat-1.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Общая зона</h3>
-        </a>
-        <p>Кухня и обеденный стол в одном пространстве.</p>
-        <p class="label">Квартира «Шоколад»</p>
-      </article>
-      <article class="tile">
-        <a href="flat.html#frame-6">
-          <div class="tile-image"><img src="assets/flat-6.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Спальня у окна</h3>
-        </a>
-        <p>Текстиль смягчает дневной свет.</p>
-        <p class="label">Квартира «Шоколад»</p>
-      </article>
-      <article class="tile">
-        <a href="flat.html#frame-7">
-          <div class="tile-image"><img src="assets/flat-7.webp" alt="" loading="lazy"><span aria-hidden="true">↗</span><strong aria-hidden="true">Смотреть</strong></div>
-          <h3>Рабочее место</h3>
-        </a>
-        <p>Деревянный стол встроен вдоль окна.</p>
-        <p class="label">Квартира «Шоколад»</p>
-      </article></div>
-    </section>
-<section class="collection shell" id="details" aria-labelledby="details-title">
-  <h2 class="section-title" id="details-title">Свет и детали</h2>
-  <div class="detail-grid"><figure><a class="photo" href="assets/flat-8.webp" aria-label="Увеличить: Прикроватный свет"><img src="assets/flat-8.webp" alt="Прикроватный свет" loading="lazy"></a><figcaption>Прикроватный свет</figcaption></figure><figure><a class="photo" href="assets/veranda-2.webp" aria-label="Увеличить: Свет над столом"><img src="assets/veranda-2.webp" alt="Свет над столом" loading="lazy"></a><figcaption>Свет над столом</figcaption></figure><figure><a class="photo" href="assets/flat-3.webp" aria-label="Увеличить: Дерево и подсветка"><img src="assets/flat-3.webp" alt="Дерево и подсветка" loading="lazy"></a><figcaption>Дерево и подсветка</figcaption></figure><figure><a class="photo" href="assets/veranda-5.webp" aria-label="Увеличить: Зеркало и фактура"><img src="assets/veranda-5.webp" alt="Зеркало и фактура" loading="lazy"></a><figcaption>Зеркало и фактура</figcaption></figure></div></section>
-<section class="studio shell" id="studio" aria-labelledby="studio-title">
-  <h2 id="studio-title">О студии</h2>
-  <p>at home проектирует жилые и коммерческие интерьеры. Работаем с планировкой, светом и материалами с учётом того, как пространством пользуются каждый день.</p>
-</section>
-<dialog class="viewer" aria-label="Просмотр фотографий">
-  <button class="round dismiss" type="button" aria-label="Закрыть" autofocus>×</button>
-  <button class="round previous" type="button" aria-label="Предыдущий кадр">←</button>
+  <template id="flat-photos"><a href=assets/651321.webp>Квартира «Шоколад» · 1</a><a href=assets/651325.webp>Квартира «Шоколад» · 2</a><a href=assets/651329.webp>Квартира «Шоколад» · 3</a><a href=assets/651331.webp>Квартира «Шоколад» · 4</a><a href=assets/651327.webp>Квартира «Шоколад» · 5</a></template>
+<template id="veranda-photos"><a href=assets/651338.webp>Ресторан Veranda · 1</a><a href=assets/651344.webp>Ресторан Veranda · 2</a><a href=assets/651339.webp>Ресторан Veranda · 3</a><a href=assets/651342.webp>Ресторан Veranda · 4</a><a href=assets/651337.webp>Ресторан Veranda · 5</a></template>
+<template id="chalet-photos"><a href=assets/651381.webp>Загородное шале · 1</a><a href=assets/651373.webp>Загородное шале · 2</a><a href=assets/651379.webp>Загородное шале · 3</a><a href=assets/651386.webp>Загородное шале · 4</a></template>
+<template id="castle-photos"><a href=assets/651364.webp>Загородный замок · 1</a><a href=assets/651361.webp>Загородный замок · 2</a><a href=assets/651367.webp>Загородный замок · 3</a><a href=assets/651370.webp>Загородный замок · 4</a></template>
+<template id="spa-photos"><a href=assets/651249.webp>Спа-интерьер · 1</a><a href=assets/651250.webp>Спа-интерьер · 2</a><a href=assets/651257.webp>Спа-интерьер · 3</a><a href=assets/651260.webp>Спа-интерьер · 4</a></template>
+<template id="hotel-photos"><a href=assets/651300.webp>Интерьер отеля · 1</a><a href=assets/651289.webp>Интерьер отеля · 2</a><a href=assets/651291.webp>Интерьер отеля · 3</a><a href=assets/651296.webp>Интерьер отеля · 4</a></template>
+<template id="bakery-photos"><a href=assets/651356.webp>Хлебная мануфактура · 1</a><a href=assets/651353.webp>Хлебная мануфактура · 2</a><a href=assets/651357.webp>Хлебная мануфактура · 3</a><a href=assets/651359.webp>Хлебная мануфактура · 4</a></template></main>
+  
+<dialog class="viewer" aria-label="Галерея проекта">
+  <button class="icon close" type="button" aria-label="Закрыть галерею" autofocus>×</button>
+  <button class="icon previous" type="button" aria-label="Предыдущая фотография">←</button>
   <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-  <button class="round next" type="button" aria-label="Следующий кадр">→</button>
-</dialog></main>
-  <footer class="footer home-footer"><a class="brand" href="index.html">at <span>home</span></a><nav aria-label="Разделы сайта"><a href="#projects">Проекты</a><a href="#commercial">Ресторан</a><a href="#residential">Квартира</a><a href="#studio">О студии</a></nav><a class="text-link" href="#top">Наверх <span aria-hidden="true">↑</span></a></footer>
+  <button class="icon next" type="button" aria-label="Следующая фотография">→</button>
+</dialog>
 </body>
 </html>
