@@ -291,6 +291,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 }
 .home-page .desktop-nav { gap: clamp(15px, 2.6vw, 38px); }
 .desktop-nav a, .home-footer nav a { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.desktop-nav a { font-weight: 400; }
 .home-page .showcase {
   display: block;
   position: relative;
