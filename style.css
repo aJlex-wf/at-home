@@ -112,10 +112,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; let
   min-height: 64px;
   background-color: var(--dark);
   color: var(--light);
-  transition: background-color var(--motion-ui) var(--motion-ease), color var(--motion-ui) var(--motion-ease);
+  transition: background-color var(--motion-ui) var(--motion-ease), color var(--motion-ui) var(--motion-ease), padding-block var(--motion-ui) var(--motion-ease), min-height var(--motion-ui) var(--motion-ease);
 }
 .site-header.is-scrolled, .home-page .site-header.is-scrolled { background-color: var(--paper); color: var(--ink); }
-section[id], .frames > figure { scroll-margin-top: 114px; }
+section[id], .frames > figure { scroll-margin-top: 78px; }
 .desktop-nav { display: flex; gap: clamp(20px, 4vw, 56px); }
 .mobile-menu { display: none; }
 .showcase {
@@ -581,4 +581,18 @@ body:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 680px), (max-width: 1024px) and (pointer: coarse) {
   .track { gap: 0; }
   .cover { flex-basis: 100%; }
+}
+
+.site-header.is-scrolled {
+  min-height: 58px;
+  padding-block: 9px;
+}
+.site-header .brand { transition: font-size var(--motion-ui) var(--motion-ease), opacity var(--motion-ui) var(--motion-ease); }
+.site-header.is-scrolled .brand { font-size: 29px; }
+.site-header .desktop-nav { transition: column-gap var(--motion-ui) var(--motion-ease); }
+.home-page .site-header.is-scrolled .desktop-nav { gap: clamp(14px, 1.8vw, 28px); }
+
+@media (max-width: 680px) {
+  .site-header.is-scrolled { min-height: 48px; padding-block: 7px; }
+  .site-header.is-scrolled .brand { font-size: 26px; }
 }
