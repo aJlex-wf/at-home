@@ -992,8 +992,3 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
   .home-intro-active .reference-hero .project-caption { animation:home-menu-in .55s ease-out .12s backwards; }
 }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .reference-hero .project-slide img {
-    transform:translate3d(var(--hero-pointer-x,0px),calc(var(--hero-parallax,0px) + var(--hero-pointer-y,0px)),0) scale(1.025);
-  }
-}
