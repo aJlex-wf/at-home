@@ -189,7 +189,7 @@ if (referenceHero) {
       const direction=event.key === 'ArrowRight' ? 1 : -1; show(active+direction,direction);
     });
     referenceHero.addEventListener('pointerdown', (event) => {
-      start = event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button') ? [event.clientX,event.clientY] : undefined;
+      start = event.pointerType === 'touch' && event.isPrimary ? [event.clientX,event.clientY] : undefined;
     });
     referenceHero.addEventListener('pointercancel', () => {start=undefined;});
     referenceHero.addEventListener('pointerup', (event) => {
