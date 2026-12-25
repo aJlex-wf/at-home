@@ -116,52 +116,6 @@ if (referenceHero) {
   let active = 0;
   let start;
   let swipeTime = 0;
-  // Sample only the pixels beneath each chevron. No badge, blur or dark spot.
-  function syncArrowContrast() {
-    const currentSlide=slides[active];
-    const img=currentSlide.querySelector('img');
-    if (!img.complete || !img.naturalWidth) {
-      img.addEventListener('load',syncArrowContrast,{once:true});
-      return;
-    }
-    const rect=img.getBoundingClientRect();
-    const scale=Math.max(rect.width/img.naturalWidth,rect.height/img.naturalHeight);
-    const ox=(rect.width-img.naturalWidth*scale)/2;
-    const oy=(rect.height-img.naturalHeight*scale)/2;
-    const canvas=document.createElement('canvas');
-    canvas.width=12; canvas.height=14;
-    const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    const luminance=(r,g,b) => [r,g,b].map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-    for(const button of [previous,next]){
-      if(button.hidden)continue;
-      try{
-        // Sample along the actual chevron, not the surrounding rectangle.
-        const path=button.querySelector('path');
-        const matrix=path.getScreenCTM();
-        const length=path.getTotalLength();
-        ctx.clearRect(0,0,12,14);
-        for(let i=0;i<12;i++){
-          const point=path.getPointAtLength(length*i/11).matrixTransform(matrix);
-          const sx=(point.x-rect.left-ox)/scale;
-          const sy=(point.y-rect.top-oy)/scale;
-          const radius=1.5/scale;
-          ctx.drawImage(img,Math.max(0,sx-radius),Math.max(0,sy-radius),radius*2,radius*2,i,0,1,1);
-        }
-        const pixels=ctx.getImageData(0,0,12,1).data;
-        const vals=[];
-        const shade=getComputedStyle(currentSlide,'::after').backgroundColor.match(/[\d.]+/g)?.map(Number)||[30,25,20,0];
-        const alpha=shade[3]??1;
-        for(let i=0;i<pixels.length;i+=4) vals.push(luminance(pixels[i]*(1-alpha)+shade[0]*alpha,pixels[i+1]*(1-alpha)+shade[1]*alpha,pixels[i+2]*(1-alpha)+shade[2]*alpha));
-        vals.sort((a,b)=>a-b);
-        const median=(vals[5]+vals[6])/2;
-        // A chevron crossing a sharp light-dark boundary is best inverted locally.
-        if(vals[10]-vals[1]>.55){button.classList.remove('sampled-contrast');continue;}
-        button.style.setProperty('--adaptive-arrow',median>.20?'#24221e':'#fffdf6');
-        button.classList.add('sampled-contrast');
-      }catch{button.classList.remove('sampled-contrast');}
-    }
-  }
-
   let cleanup;
   let transitionTimer;
   const show = (i, direction=0) => {
@@ -176,7 +130,6 @@ if (referenceHero) {
       if(j===active) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden','true');
     });
     if(direction && previousIndex!==active && !reducedMotion.matches) {
-      previous.classList.remove('sampled-contrast'); next.classList.remove('sampled-contrast');
       outgoing.hidden=false;
       outgoing.classList.add('is-leaving');
       incoming.classList.add('is-entering',direction>0?'from-right':'from-left');
@@ -192,7 +145,6 @@ if (referenceHero) {
       incoming.addEventListener('animationend',finish,{once:true});
       transitionTimer=setTimeout(finish,1500);
     }
-    if(!direction || reducedMotion.matches) syncArrowContrast();
     status.textContent = slides[active].querySelector('.project-slide-title').textContent + ' · ' + (active+1) + ' / ' + slides.length;
   };
   if (slides.length > 1) {
