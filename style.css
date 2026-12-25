@@ -910,3 +910,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 /* The collection link shares the same understated hover as other menu items. */
 .at-home-header .collection-nav { transition:opacity var(--motion-ui) var(--motion-ease); }
 @media(hover:hover) { .at-home-header .collection-nav:hover { opacity:.7; } }
+
+/* Subtle on-scroll reveal: portfolio naturally covers the image at its lower edge. */
+.reference-hero .project-slide img { transform:translate3d(0,var(--hero-parallax,0px),0); }
+@media(prefers-reduced-motion:reduce) { .reference-hero .project-slide img { transform:none; } }

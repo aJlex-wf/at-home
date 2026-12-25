@@ -139,6 +139,26 @@ figure.addEventListener('pointerup', (event) => {
 /* Featured landscape projects. No autoplay: each frame remains available to look at. */
 const referenceHero = document.querySelector('.reference-hero');
 if (referenceHero) {
+  // Photo parallax: the image travels at 80% of page speed, while the
+  // title, hit targets and next section retain their native document positions.
+  let parallaxFrame=0;
+  let previousOffset=-1;
+  const updateHeroParallax = () => {
+    parallaxFrame=0;
+    const offset=reducedMotion.matches ? 0 : Math.min(Math.max(window.scrollY,0),referenceHero.offsetHeight)*.2;
+    if (offset!==previousOffset) {
+      referenceHero.style.setProperty('--hero-parallax', offset.toFixed(2)+'px');
+      previousOffset=offset;
+    }
+  };
+  const scheduleHeroParallax = () => {
+    if (!parallaxFrame) parallaxFrame=requestAnimationFrame(updateHeroParallax);
+  };
+  window.addEventListener('scroll',scheduleHeroParallax,{passive:true});
+  window.addEventListener('resize',scheduleHeroParallax,{passive:true});
+  window.addEventListener('pageshow',scheduleHeroParallax);
+  reducedMotion.addEventListener('change',scheduleHeroParallax);
+  updateHeroParallax();
   const slides = [...referenceHero.querySelectorAll('[data-project-slide]')];
   const previous = referenceHero.querySelector('.hero-back');
   const next = referenceHero.querySelector('.hero-forward');
