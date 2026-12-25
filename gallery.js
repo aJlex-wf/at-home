@@ -54,6 +54,36 @@ menu?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => { menu.open = false; });
 });
 
+/* Accessible category disclosures: hover on desktop, explicit toggle on touch and keyboard. */
+const navGroups = [...header.querySelectorAll('[data-nav-group]')];
+const setNavOpen = (group, open) => {
+  group.querySelector('.nav-disclosure').setAttribute('aria-expanded', String(open));
+  group.querySelector('.nav-subcategories').hidden = !open;
+  group.classList.toggle('is-open', open);
+  header.classList.toggle('has-open-subcategory', navGroups.some(g => g.classList.contains('is-open') && g.closest('.desktop-nav')));
+};
+const closeNavGroups = (except) => navGroups.forEach(g => { if (g !== except) setNavOpen(g, false); });
+navGroups.forEach(group => {
+  const button = group.querySelector('.nav-disclosure');
+  const desktop = group.closest('.desktop-nav');
+  const open = () => { closeNavGroups(group); setNavOpen(group, true); };
+  button.addEventListener('click', () => group.classList.contains('is-open') ? setNavOpen(group, false) : open());
+  if (desktop) {
+    group.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') open(); });
+    group.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !group.contains(document.activeElement)) setNavOpen(group, false); });
+    group.addEventListener('focusout', event => { if (!group.contains(event.relatedTarget) && !group.matches(':hover')) setNavOpen(group, false); });
+  }
+  group.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && group.classList.contains('is-open')) {
+      event.preventDefault(); event.stopPropagation(); setNavOpen(group, false); button.focus();
+    }
+  });
+  group.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeNavGroups()));
+});
+document.addEventListener('pointerdown', event => { if (!event.target.closest('[data-nav-group]')) closeNavGroups(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNavGroups(); });
+menu?.addEventListener('toggle', () => { if (!menu.open) closeNavGroups(); });
+
 const viewer = document.querySelector('.viewer');
 const image = viewer.querySelector('img');
 const caption = viewer.querySelector('figcaption');
@@ -179,11 +209,26 @@ if (portfolio) {
   const status = portfolio.querySelector('[data-filter-status]');
   const renderFilter = () => {
     const hash=location.hash.slice(1);
-    if (!['projects','commercial','residential','top',''].includes(hash)) return;
-    const active = ['commercial','residential'].includes(hash) ? hash : 'all';
+    const subcategories = {
+      apartments: ['residential','Квартиры'], houses: ['residential','Дома'],
+      cafes: ['commercial','Кафе и рестораны'], shops: ['commercial','Магазины'],
+      hotels: ['commercial','Отели'], spa: ['commercial','СПА']
+    };
+    if (!['projects','commercial','residential','top','', ...Object.keys(subcategories)].includes(hash)) return;
+    const sub = subcategories[hash];
+    const active = sub ? hash : ['commercial','residential'].includes(hash) ? hash : 'all';
+    const parent = sub ? sub[0] : active;
     if (active === 'all') delete portfolio.dataset.activeFilter; else portfolio.dataset.activeFilter = active;
-    cards.forEach(card => { card.hidden = active !== 'all' && card.dataset.category !== active; });
-    filters.forEach(link => { if(link.dataset.filter===active)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current'); });
+    portfolio.querySelector('#portfolio-title').textContent = sub ? sub[1] : 'Проекты';
+    cards.forEach(card => {
+      card.hidden = active !== 'all' && (sub
+        ? !card.dataset.subcategory.split(' ').includes(active)
+        : card.dataset.category !== active);
+    });
+    filters.forEach(link => { if(link.dataset.filter===parent)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current'); });
+    header.querySelectorAll('.nav-subcategories a').forEach(link => {
+      if (sub && link.hash === '#' + active) link.setAttribute('aria-current','true'); else link.removeAttribute('aria-current');
+    });
     status.textContent = 'Проектов: ' + cards.filter(card=>!card.hidden).length;
   };
   window.addEventListener('hashchange',renderFilter);
