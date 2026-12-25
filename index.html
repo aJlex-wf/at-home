@@ -10,7 +10,7 @@
   <script>
     (() => {
       const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
-      if(location.hash||reduced.matches)return;
+      if((location.hash&&location.hash!=='#top')||reduced.matches)return;
       root.classList.add('home-intro-pending');
       let armed=false, timer, fallback;
       const finish=()=>{
@@ -60,7 +60,7 @@
 </head>
 <body id="top" class="home-page reference-home">
   <header class="site-header at-home-header">
-    <a class="brand at-home-wordmark" href="#top" aria-label="AT HOME — главная">AT HOME</a>
+    <a class="brand at-home-wordmark" href="index.html" aria-label="AT HOME — главная">AT HOME</a>
     <nav class="desktop-nav" aria-label="Основное меню"><div class="nav-group" data-nav-group><div class="nav-group-heading"><a href="#residential">Жилые помещения</a><button type="button" class="nav-disclosure" aria-label="Подкатегории: Жилые помещения" aria-expanded="false" aria-controls="desktop-residential-subcategories"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-subcategories" id="desktop-residential-subcategories" hidden><a href="#apartments">Квартиры</a><a href="#houses">Дома</a></div></div><div class="nav-group" data-nav-group><div class="nav-group-heading"><a href="#commercial">Коммерция</a><button type="button" class="nav-disclosure" aria-label="Подкатегории: Коммерция" aria-expanded="false" aria-controls="desktop-commercial-subcategories"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-subcategories" id="desktop-commercial-subcategories" hidden><a href="#cafes">Кафе и рестораны</a><a href="#shops">Магазины</a><a href="#hotels">Отели</a><a href="#spa">СПА</a></div></div><a href="#studio">Студия</a></nav>
     <a class="collection-nav" href="#carpets">Vintage Carpet</a>
     <details class="mobile-menu"><summary>Меню <span aria-hidden="true">＋</span></summary><nav aria-label="Мобильное меню"><div class="nav-group" data-nav-group><div class="nav-group-heading"><a href="#residential">Жилые помещения</a><button type="button" class="nav-disclosure" aria-label="Подкатегории: Жилые помещения" aria-expanded="false" aria-controls="mobile-residential-subcategories"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-subcategories" id="mobile-residential-subcategories" hidden><a href="#apartments">Квартиры</a><a href="#houses">Дома</a></div></div><div class="nav-group" data-nav-group><div class="nav-group-heading"><a href="#commercial">Коммерция</a><button type="button" class="nav-disclosure" aria-label="Подкатегории: Коммерция" aria-expanded="false" aria-controls="mobile-commercial-subcategories"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-subcategories" id="mobile-commercial-subcategories" hidden><a href="#cafes">Кафе и рестораны</a><a href="#shops">Магазины</a><a href="#hotels">Отели</a><a href="#spa">СПА</a></div></div><a href="#studio">Студия</a><a href="#carpets">Vintage Carpet</a></nav></details>
@@ -182,7 +182,7 @@
 </dialog>
 </main>
   <footer class="footer at-home-footer shell">
-    <a class="brand at-home-wordmark" href="#top">AT HOME</a>
+    <a class="brand at-home-wordmark" href="index.html">AT HOME</a>
     <nav aria-label="Разделы сайта"><a href="#projects">Все проекты</a><a href="#residential">Жилые помещения</a><a href="#commercial">Коммерция</a><a href="#studio">Студия</a><a href="#carpets">Vintage Carpet</a></nav>
     <a class="text-link" href="#top">Наверх <span aria-hidden="true">↑</span></a>
   </footer>
