@@ -116,21 +116,84 @@ if (referenceHero) {
   let active = 0;
   let start;
   let swipeTime = 0;
-  const show = (i) => {
+  // Sample only the pixels beneath each chevron. No badge, blur or dark spot.
+  function syncArrowContrast() {
+    const currentSlide=slides[active];
+    const img=currentSlide.querySelector('img');
+    if (!img.complete || !img.naturalWidth) {
+      img.addEventListener('load',syncArrowContrast,{once:true});
+      return;
+    }
+    const rect=img.getBoundingClientRect();
+    const scale=Math.max(rect.width/img.naturalWidth,rect.height/img.naturalHeight);
+    const ox=(rect.width-img.naturalWidth*scale)/2;
+    const oy=(rect.height-img.naturalHeight*scale)/2;
+    const canvas=document.createElement('canvas');
+    canvas.width=12; canvas.height=14;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const luminance=(r,g,b) => [r,g,b].map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+    for(const button of [previous,next]){
+      if(button.hidden)continue;
+      try{
+        const box=button.getBoundingClientRect();
+        const cx=(box.left+box.width/2-rect.left-ox)/scale;
+        const cy=(box.top+box.height/2-rect.top-oy)/scale;
+        const sw=22/scale, sh=26/scale;
+        ctx.clearRect(0,0,12,14);
+        ctx.drawImage(img,Math.max(0,cx-sw/2),Math.max(0,cy-sh/2),sw,sh,0,0,12,14);
+        const pixels=ctx.getImageData(0,0,12,14).data;
+        let l=0;
+        for(let i=0;i<pixels.length;i+=4) l+=luminance(pixels[i],pixels[i+1],pixels[i+2]);
+        l/=pixels.length/4;
+        button.style.setProperty('--adaptive-arrow',l>.20?'#24221e':'#fffdf6');
+        button.classList.add('sampled-contrast');
+      }catch{button.classList.remove('sampled-contrast');}
+    }
+  }
+
+  let cleanup;
+  let transitionTimer;
+  const show = (i, direction=0) => {
+    if (cleanup) cleanup();
+    const previousIndex=active;
     active = (i + slides.length) % slides.length;
-    slides.forEach((s,j) => { s.hidden = j !== active; });
+    const outgoing=slides[previousIndex], incoming=slides[active];
+    slides.forEach((s,j) => {
+      s.classList.remove('is-leaving','is-entering','from-right','from-left');
+      s.hidden = j !== active;
+      s.inert = j !== active;
+      if(j===active) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden','true');
+    });
+    if(direction && previousIndex!==active && !reducedMotion.matches) {
+      previous.classList.remove('sampled-contrast'); next.classList.remove('sampled-contrast');
+      outgoing.hidden=false;
+      outgoing.classList.add('is-leaving');
+      incoming.classList.add('is-entering',direction>0?'from-right':'from-left');
+      const finish = () => {
+        clearTimeout(transitionTimer);
+        outgoing.hidden=true;
+        outgoing.classList.remove('is-leaving');
+        incoming.classList.remove('is-entering','from-right','from-left');
+        incoming.removeEventListener('animationend',finish);
+        cleanup=undefined;
+      };
+      cleanup=finish;
+      incoming.addEventListener('animationend',finish,{once:true});
+      transitionTimer=setTimeout(finish,850);
+    }
+    if(!direction || reducedMotion.matches) syncArrowContrast();
     status.textContent = slides[active].querySelector('.project-slide-title').textContent + ' · ' + (active+1) + ' / ' + slides.length;
   };
   if (slides.length > 1) {
     previous.hidden = next.hidden = false;
-    previous.addEventListener('click', () => show(active-1));
-    next.addEventListener('click', () => show(active+1));
+    previous.addEventListener('click', () => show(active-1,-1));
+    next.addEventListener('click', () => show(active+1,1));
     document.addEventListener('keydown', (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('.mobile-menu[open], .viewer[open]')) return;
       if (referenceHero.getBoundingClientRect().bottom < 100 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
       if (document.activeElement?.closest('header, .portfolio')) return;
       event.preventDefault();
-      show(active + (event.key === 'ArrowRight' ? 1 : -1));
+      const direction=event.key === 'ArrowRight' ? 1 : -1; show(active+direction,direction);
     });
     referenceHero.addEventListener('pointerdown', (event) => {
       start = event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button') ? [event.clientX,event.clientY] : undefined;
@@ -140,7 +203,7 @@ if (referenceHero) {
       if (!start) return;
       const dx=event.clientX-start[0], dy=event.clientY-start[1];
       start=undefined;
-      if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3) { swipeTime=Date.now(); show(active-Math.sign(dx)); }
+      if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3) { swipeTime=Date.now(); show(active-Math.sign(dx),-Math.sign(dx)); }
     });
     referenceHero.addEventListener('click',(event)=>{if(Date.now()-swipeTime<350){event.preventDefault();event.stopPropagation();}},true);
   }
