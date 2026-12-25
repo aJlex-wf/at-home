@@ -233,6 +233,33 @@ if (referenceHero) {
     referenceHero.addEventListener('click',(event)=>{if(Date.now()-swipeTime<350){event.preventDefault();event.stopPropagation();}},true);
   }
   show(0);
+
+  // The one-shot launch reveal begins only when the first photo has decoded.
+  const introRoot=document.documentElement;
+  if (introRoot.classList.contains('home-intro-pending')) {
+    let finishTimer;
+    const finishIntro=()=>{
+      introRoot.classList.remove('home-intro-pending','home-intro-active');
+      clearTimeout(finishTimer);
+      window.removeEventListener('pointerdown',finishIntro,true);
+      window.removeEventListener('keydown',finishIntro,true);
+      window.removeEventListener('scroll',cancelOnScroll);
+    };
+    const cancelOnScroll=()=>{if(window.scrollY>2)finishIntro();};
+    window.addEventListener('pointerdown',finishIntro,{capture:true,once:true});
+    window.addEventListener('keydown',finishIntro,{capture:true,once:true});
+    window.addEventListener('scroll',cancelOnScroll,{passive:true});
+    const firstImage=slides[0].querySelector('img');
+    // Do not wait indefinitely on a slow photo.
+    Promise.race([firstImage.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,750))]).then(()=>{
+      requestAnimationFrame(()=>{
+        if(!introRoot.classList.contains('home-intro-pending')||window.scrollY>2||reducedMotion.matches){finishIntro();return;}
+        introRoot.classList.add('home-intro-active');
+        introRoot.classList.remove('home-intro-pending');
+        finishTimer=setTimeout(finishIntro,1300);
+      });
+    });
+  }
 }
 const portfolio = document.querySelector('.portfolio');
 if (portfolio) {

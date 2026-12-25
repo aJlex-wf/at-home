@@ -7,10 +7,17 @@
   <meta name="theme-color" content="#26221e">
   <title>at home — студия дизайна интерьеров</title>
   <link rel="icon" href="assets/at-home-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=editorial-grain-21">
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('home-intro-pending');
+      // Keep the content visible even if the script or image fails to load.
+      setTimeout(() => document.documentElement.classList.remove('home-intro-pending'), 1800);
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=home-intro-22">
   <link rel="stylesheet" href="assets/vendor/lenis/lenis.css?v=1.3.32">
   <script src="assets/vendor/lenis/lenis.min.js?v=1.3.32" defer></script>
-  <script src="gallery.js?v=hero-parallax-19" defer></script>
+  <script src="gallery.js?v=home-intro-22" defer></script>
 </head>
 <body id="top" class="home-page reference-home">
   <header class="site-header at-home-header">
