@@ -749,3 +749,10 @@ body:has(.viewer[open]) { overflow: hidden; }
   .portfolio-heading h1 { margin-bottom:18px; }
   .portfolio-filters a { letter-spacing:0; }
 }
+
+/* Keep the light interiors luminous; shade the areas behind overlaid type. */
+.reference-home .at-home-header.site-header:not(.is-scrolled) { color:#fffdf6; text-shadow:0 1px 5px rgba(17,15,12,.46); }
+.project-slide::after { background:linear-gradient(180deg,rgba(23,20,16,.72) 0%,rgba(23,20,16,.66) 10%,rgba(23,20,16,.48) 18%,rgba(23,20,16,.08) 33%,transparent 42%,transparent 59%,rgba(23,20,16,.12) 68%,rgba(23,20,16,.48) 81%,rgba(23,20,16,.68) 90%,rgba(23,20,16,.72) 100%); }
+.project-slide-title { color:#fffdf6; text-shadow:0 1px 6px rgba(17,15,12,.65); }
+.hero-arrow { color:#fffdf6; background:radial-gradient(ellipse at center,rgba(23,20,16,.63) 0%,rgba(23,20,16,.38) 34%,transparent 72%); }
+@media(max-width:520px) { .project-slide::after { background:linear-gradient(180deg,rgba(23,20,16,.74) 0%,rgba(23,20,16,.66) 10%,rgba(23,20,16,.12) 28%,transparent 38%,transparent 59%,rgba(23,20,16,.15) 70%,rgba(23,20,16,.59) 85%,rgba(23,20,16,.72) 100%); } }
