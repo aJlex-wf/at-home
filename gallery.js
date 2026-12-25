@@ -303,3 +303,41 @@ if (projectDialog) {
   stage.addEventListener('pointercancel',()=>{gesture=undefined;});
   stage.addEventListener('pointerup',e=>{if(!gesture)return;const x=e.clientX-gesture[0],y=e.clientY-gesture[1];gesture=undefined;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.25)select(frame-Math.sign(x));});
 }
+
+
+/* Lenis: native page scroll with a gentle easing of wheel input.
+   The official MIT distribution is bundled locally, not fetched at runtime.
+   Preserve native touch, anchors, reduced motion and scroll inside galleries. */
+if (typeof window.Lenis === 'function' && !reducedMotion.matches) {
+  const smoothScroll = new window.Lenis({
+    autoRaf: true,
+    lerp: 0.085,
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    syncTouch: false,
+    respectReducedMotion: true,
+    anchors: false,
+    stopInertiaOnNavigate: true,
+    allowNestedScroll: true,
+    prevent: element => element.matches('.viewer, .project-dialog, .mobile-menu nav, .track')
+  });
+  const dialogs = [...document.querySelectorAll('dialog')];
+  const syncDialogScroll = () => {
+    if (dialogs.some(dialog => dialog.open)) smoothScroll.stop();
+    else if (smoothScroll.isStopped) smoothScroll.start();
+  };
+  const observer = new MutationObserver(syncDialogScroll);
+  dialogs.forEach(dialog => observer.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
+  syncDialogScroll();
+  // Cancel wheel inertia when following a same-page native anchor; leave its hash intact.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank') return;
+    const href = new URL(link.href, location.href);
+    if (href.origin === location.origin && href.pathname === location.pathname &&
+        href.search === location.search && href.hash && smoothScroll.isScrolling === 'smooth') {
+      smoothScroll.scrollTo(window.scrollY, { immediate: true, force: true });
+    }
+  });
+}
