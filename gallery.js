@@ -160,38 +160,39 @@ if (referenceHero) {
   reducedMotion.addEventListener('change',scheduleHeroParallax);
   updateHeroParallax();
 
-  // Subtle camera pan: an overscanned photo follows the mouse with damping.
+  // Camera pan eases toward the last pointer position and settles at the edge.
   const mousePan=window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  let panX=0,panY=0,targetX=0,targetY=0,panFrame=0;
-  const drawPan=()=>{
+  let panX=0,panY=0,targetX=0,targetY=0,panFrame=0,lastPanTime=0;
+  const drawPan=(now)=>{
     panFrame=0;
-    panX+=(targetX-panX)*.12;
-    panY+=(targetY-panY)*.12;
+    const dt=lastPanTime ? Math.min(50,now-lastPanTime) : 16.7;
+    lastPanTime=now;
+    const ease=1-Math.exp(-dt/240);
+    panX+=(targetX-panX)*ease;
+    panY+=(targetY-panY)*ease;
     if(Math.abs(targetX-panX)<.04)panX=targetX;
     if(Math.abs(targetY-panY)<.04)panY=targetY;
     referenceHero.style.setProperty('--hero-pointer-x',panX.toFixed(2)+'px');
     referenceHero.style.setProperty('--hero-pointer-y',panY.toFixed(2)+'px');
     if(panX!==targetX||panY!==targetY)panFrame=requestAnimationFrame(drawPan);
+    else lastPanTime=0;
   };
   const schedulePan=()=>{if(!panFrame)panFrame=requestAnimationFrame(drawPan);};
   const resetPan=()=>{targetX=targetY=0;schedulePan();};
-  referenceHero.addEventListener('pointermove',event=>{
+  window.addEventListener('pointermove',event=>{
     if(!mousePan.matches||event.pointerType!=='mouse')return;
     const rect=referenceHero.getBoundingClientRect();
+    if(event.clientY<rect.top||event.clientY>rect.bottom){resetPan();return;}
     const nx=Math.max(-1,Math.min(1,(event.clientX-rect.left)/rect.width*2-1));
     const ny=Math.max(-1,Math.min(1,(event.clientY-rect.top)/rect.height*2-1));
-    // Camera pans toward the pointer; the picture itself shifts opposite.
+    // Keep the last target on window exit, so the camera never springs back.
     targetX=-nx*Math.min(14,rect.width*.008);
     targetY=-ny*Math.min(4,rect.height*.005);
     schedulePan();
   },{passive:true});
-  referenceHero.addEventListener('pointerleave',resetPan);
-  header.addEventListener('pointerenter',resetPan);
-  window.addEventListener('blur',resetPan);
-  document.addEventListener('pointerout',event=>{if(!event.relatedTarget)resetPan();});
   mousePan.addEventListener('change',()=>{
     if(!mousePan.matches){
-      cancelAnimationFrame(panFrame);panFrame=0;panX=panY=targetX=targetY=0;
+      cancelAnimationFrame(panFrame);panFrame=0;lastPanTime=0;panX=panY=targetX=targetY=0;
       referenceHero.style.setProperty('--hero-pointer-x','0px');
       referenceHero.style.setProperty('--hero-pointer-y','0px');
     }

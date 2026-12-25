@@ -971,7 +971,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .reference-hero .project-caption {
   position:absolute; z-index:5; left:0; bottom:0;
   display:grid; align-items:center; justify-items:start;
-  width:min(92vw,clamp(340px,31.6vw,600px)); height:clamp(140px,25.3vh,220px);
+  width:min(92vw,clamp(300px,28vw,540px)); height:clamp(112px,19vh,170px);
   padding:18px clamp(10px,1vw,20px) 18px clamp(24px,2.7vw,50px); color:inherit;
   background:rgba(245,241,229,.13);
   -webkit-backdrop-filter:blur(15px) brightness(.78);
@@ -983,9 +983,11 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .reference-hero .project-caption .project-slide-title {
   position:relative; inset:auto; width:100%; max-width:none;
   text-align:left; transform:none; z-index:1;
+  font-size:clamp(19px,1.8vw,34px);
 }
 @media(max-width:520px) {
-  .reference-hero .project-caption { height:clamp(104px,17vh,140px); padding:14px 10px 14px 24px; }
+  .reference-hero .project-caption { height:clamp(88px,14vh,114px); padding:12px 10px 12px 24px; }
+  .reference-hero .project-caption .project-slide-title { font-size:clamp(16px,4.2vw,20px); }
 }
 @media(prefers-reduced-motion:no-preference) {
   .home-intro-active .reference-hero .project-caption { animation:home-menu-in .55s ease-out .12s backwards; }
