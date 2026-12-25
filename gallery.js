@@ -104,3 +104,61 @@ figure.addEventListener('pointerup', (event) => {
   touchStart = undefined;
   if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) showPhoto(current - Math.sign(x));
 });
+
+
+/* Featured landscape projects. No autoplay: each frame remains available to look at. */
+const referenceHero = document.querySelector('.reference-hero');
+if (referenceHero) {
+  const slides = [...referenceHero.querySelectorAll('[data-project-slide]')];
+  const previous = referenceHero.querySelector('.hero-back');
+  const next = referenceHero.querySelector('.hero-forward');
+  const status = referenceHero.querySelector('[data-hero-status]');
+  let active = 0;
+  let start;
+  let swipeTime = 0;
+  const show = (i) => {
+    active = (i + slides.length) % slides.length;
+    slides.forEach((s,j) => { s.hidden = j !== active; });
+    status.textContent = slides[active].querySelector('.project-slide-title').textContent + ' · ' + (active+1) + ' / ' + slides.length;
+  };
+  if (slides.length > 1) {
+    previous.hidden = next.hidden = false;
+    previous.addEventListener('click', () => show(active-1));
+    next.addEventListener('click', () => show(active+1));
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('.mobile-menu[open], .viewer[open]')) return;
+      if (referenceHero.getBoundingClientRect().bottom < 100 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      if (document.activeElement?.closest('header, .portfolio')) return;
+      event.preventDefault();
+      show(active + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    referenceHero.addEventListener('pointerdown', (event) => {
+      start = event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button') ? [event.clientX,event.clientY] : undefined;
+    });
+    referenceHero.addEventListener('pointercancel', () => {start=undefined;});
+    referenceHero.addEventListener('pointerup', (event) => {
+      if (!start) return;
+      const dx=event.clientX-start[0], dy=event.clientY-start[1];
+      start=undefined;
+      if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3) { swipeTime=Date.now(); show(active-Math.sign(dx)); }
+    });
+    referenceHero.addEventListener('click',(event)=>{if(Date.now()-swipeTime<350){event.preventDefault();event.stopPropagation();}},true);
+  }
+  show(0);
+}
+const portfolio = document.querySelector('.portfolio');
+if (portfolio) {
+  const cards = [...portfolio.querySelectorAll('[data-category]')];
+  const filters = [...portfolio.querySelectorAll('[data-filter]')];
+  const status = portfolio.querySelector('[data-filter-status]');
+  const renderFilter = () => {
+    const hash=location.hash.slice(1);
+    if (!['projects','commercial','residential','top',''].includes(hash)) return;
+    const active = ['commercial','residential'].includes(hash) ? hash : 'all';
+    cards.forEach(card => { card.hidden = active !== 'all' && card.dataset.category !== active; });
+    filters.forEach(link => { if(link.dataset.filter===active)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current'); });
+    status.textContent = 'Проектов: ' + cards.filter(card=>!card.hidden).length;
+  };
+  window.addEventListener('hashchange',renderFilter);
+  renderFilter();
+}
