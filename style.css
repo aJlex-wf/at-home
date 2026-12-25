@@ -846,9 +846,9 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .at-home-header .desktop-nav a,.at-home-header .collection-nav,.at-home-header .mobile-menu summary,.at-home-header .mobile-menu a,.project-slide-title { font-weight:400; }
 .portfolio-caption h3 { font-weight:400; }
 .hero-arrow { color:#fffdf6; mix-blend-mode:normal; background:none; filter:none; }
-.hero-arrow svg { width:29px; height:29px; filter:drop-shadow(0 1px 1px rgba(20,18,15,.5)); }
+.hero-arrow svg { width:34px; height:34px; filter:drop-shadow(0 1px 1px rgba(20,18,15,.5)); }
 .hero-arrow svg path { stroke-width:1.65; }
-@media(max-width:520px) { .hero-arrow svg{width:26px;height:26px;} }
+@media(max-width:520px) { .hero-arrow svg{width:29px;height:29px;} }
 
 /* Open, reference-inspired category navigation; the photo remains full-bleed. */
 .at-home-header .nav-group { position:relative; min-width:0; }
