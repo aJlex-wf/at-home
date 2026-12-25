@@ -808,7 +808,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 @media(max-width:680px) { .project-dialog { width:92vw; height:84dvh; } }
 .project-dialog[open]::backdrop { animation:gallery-backdrop-in .48s ease-out backwards; }
 .project-dialog[open] .modal-photo { animation:gallery-photo-in .58s cubic-bezier(.22,1,.36,1) backwards; }
-.project-dialog[open] button,.project-dialog[open] .modal-count { animation:gallery-controls-in .28s ease-out .14s backwards; }
+.project-dialog[open] button { animation:gallery-controls-in .28s ease-out .14s backwards; }
 @keyframes gallery-backdrop-in {
   from { background:rgba(22,20,17,0); -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px); }
   to { background:rgba(22,20,17,.47); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
@@ -830,7 +830,6 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .project-dialog .modal-close { top:max(16px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right)); }
 .project-dialog .modal-previous { top:50%; left:max(12px,env(safe-area-inset-left)); transform:translateY(-50%); }
 .project-dialog .modal-next { top:50%; right:max(12px,env(safe-area-inset-right)); transform:translateY(-50%); }
-.project-dialog .modal-count { position:fixed; z-index:1; bottom:max(14px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:.12em; color:inherit; text-shadow:0 1px 2px #000b; pointer-events:none; }
 @media(hover:hover) { .project-dialog button:hover { opacity:.62; } }
 @media(max-width:680px) {
   .project-dialog button { width:44px; height:44px; }
@@ -839,7 +838,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
   .project-dialog .modal-previous { left:max(2px,env(safe-area-inset-left)); }
   .project-dialog .modal-next { right:max(2px,env(safe-area-inset-right)); }
 }
-@media(prefers-reduced-motion:reduce) { .project-dialog[open]::backdrop,.project-dialog[open] .modal-photo,.project-dialog[open] button,.project-dialog[open] .modal-count,.project-slide.is-entering { animation:none; } .project-dialog button { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .project-dialog[open]::backdrop,.project-dialog[open] .modal-photo,.project-dialog[open] button,.project-slide.is-entering { animation:none; } .project-dialog button { transition:none; } }
 
 /* Refined lighter typography and clean, consistently white chevrons. */
 .at-home-header .at-home-wordmark,.at-home-header.site-header.is-scrolled .at-home-wordmark { font-weight:300; }
