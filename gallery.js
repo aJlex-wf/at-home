@@ -178,6 +178,18 @@ if (referenceHero) {
     status.textContent = slides[active].querySelector('.project-slide-title').textContent + ' · ' + (active+1) + ' / ' + slides.length;
   };
   if (slides.length > 1) {
+    // Only the image area reveals desktop arrows; header and window exits retract them.
+    const revealArrows = event => {
+      if (event.pointerType === 'mouse') referenceHero.classList.add('has-mouse');
+    };
+    const hideArrows = () => referenceHero.classList.remove('has-mouse');
+    referenceHero.addEventListener('pointerenter', revealArrows);
+    referenceHero.addEventListener('pointermove', revealArrows, { passive:true });
+    referenceHero.addEventListener('pointerleave', hideArrows);
+    header.addEventListener('pointerenter', hideArrows);
+    document.addEventListener('pointerout', event => { if (!event.relatedTarget) hideArrows(); });
+    document.addEventListener('mouseleave', hideArrows);
+    window.addEventListener('blur', hideArrows);
     previous.hidden = next.hidden = false;
     previous.addEventListener('click', () => show(active-1,-1));
     next.addEventListener('click', () => show(active+1,1));
