@@ -216,6 +216,7 @@ if (projectDialog) {
       picture.src=group[target].href;
       picture.alt=title.textContent+' · '+(target+1);
       picture.style.opacity='1';
+      if(!immediately&&!reducedMotion.matches)picture.animate([{opacity:.65},{opacity:1}],{duration:280,easing:'ease-out'});
       for(const i of [target+1,target-1]) {const preload=new Image();preload.src=group[(i+group.length)%group.length].href;}
     }
     if(immediately){render();return;}
@@ -235,7 +236,13 @@ if (projectDialog) {
       opener=slide;
       title.textContent=slide.querySelector('.project-slide-title').textContent;
       pagination.replaceChildren();
-      group.forEach((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Фотография '+(i+1));dot.addEventListener('click',()=>select(i));pagination.append(dot);});
+      group.forEach((entry,i)=>{
+        const thumb=document.createElement('button');thumb.type='button';
+        thumb.setAttribute('aria-label','Фотография '+(i+1));
+        const preview=document.createElement('img');preview.src=entry.href;preview.alt='';preview.loading='lazy';preview.decoding='async';
+        const number=document.createElement('span');number.className='modal-thumb-number';number.textContent=format(i+1);
+        thumb.append(preview,number);thumb.addEventListener('click',()=>select(i));pagination.append(thumb);
+      });
       select(0,true);
       projectDialog.showModal();
     });
