@@ -272,6 +272,10 @@ if (portfolio) {
 const projectDialog = document.querySelector('.project-dialog');
 if (projectDialog) {
   const picture=projectDialog.querySelector('.modal-photo img');
+  picture.addEventListener('load',()=>{
+    if(picture.naturalWidth&&picture.naturalHeight)
+      projectDialog.style.setProperty('--gallery-aspect',String(picture.naturalWidth/picture.naturalHeight));
+  });
   const counter=projectDialog.querySelector('.modal-count');
   const prev=projectDialog.querySelector('.modal-previous');
   const next=projectDialog.querySelector('.modal-next');
