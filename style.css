@@ -966,3 +966,32 @@ body:has(.project-dialog[open]) { overflow:hidden; }
   from { opacity:0; transform:translateY(7px); filter:blur(2px); -webkit-mask-position:100% 0; mask-position:100% 0; }
   to { opacity:1; transform:none; filter:blur(0px); -webkit-mask-position:0 0; mask-position:0 0; }
 }
+
+/* Warm glass, fitted to the bottom-left corner. The title is centred in it. */
+.reference-hero .project-caption {
+  position:absolute; z-index:5; left:0; bottom:0;
+  display:grid; align-items:center; justify-items:start;
+  width:min(92vw,clamp(340px,31.6vw,600px)); height:clamp(140px,25.3vh,220px);
+  padding:18px clamp(10px,1vw,20px) 18px clamp(24px,2.7vw,50px); color:inherit;
+  background:rgba(245,241,229,.13);
+  -webkit-backdrop-filter:blur(15px) brightness(.78);
+  backdrop-filter:blur(15px) brightness(.78);
+  border-top:1px solid rgba(245,241,229,.22);
+  border-right:1px solid rgba(245,241,229,.22);
+  border-radius:0 12px 0 0;
+}
+.reference-hero .project-caption .project-slide-title {
+  position:relative; inset:auto; width:100%; max-width:none;
+  text-align:left; transform:none; z-index:1;
+}
+@media(max-width:520px) {
+  .reference-hero .project-caption { height:clamp(104px,17vh,140px); padding:14px 10px 14px 24px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .home-intro-active .reference-hero .project-caption { animation:home-menu-in .55s ease-out .12s backwards; }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .reference-hero .project-slide img {
+    transform:translate3d(var(--hero-pointer-x,0px),calc(var(--hero-parallax,0px) + var(--hero-pointer-y,0px)),0) scale(1.025);
+  }
+}

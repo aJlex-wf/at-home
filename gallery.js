@@ -159,6 +159,43 @@ if (referenceHero) {
   window.addEventListener('pageshow',scheduleHeroParallax);
   reducedMotion.addEventListener('change',scheduleHeroParallax);
   updateHeroParallax();
+
+  // Subtle camera pan: an overscanned photo follows the mouse with damping.
+  const mousePan=window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let panX=0,panY=0,targetX=0,targetY=0,panFrame=0;
+  const drawPan=()=>{
+    panFrame=0;
+    panX+=(targetX-panX)*.12;
+    panY+=(targetY-panY)*.12;
+    if(Math.abs(targetX-panX)<.04)panX=targetX;
+    if(Math.abs(targetY-panY)<.04)panY=targetY;
+    referenceHero.style.setProperty('--hero-pointer-x',panX.toFixed(2)+'px');
+    referenceHero.style.setProperty('--hero-pointer-y',panY.toFixed(2)+'px');
+    if(panX!==targetX||panY!==targetY)panFrame=requestAnimationFrame(drawPan);
+  };
+  const schedulePan=()=>{if(!panFrame)panFrame=requestAnimationFrame(drawPan);};
+  const resetPan=()=>{targetX=targetY=0;schedulePan();};
+  referenceHero.addEventListener('pointermove',event=>{
+    if(!mousePan.matches||event.pointerType!=='mouse')return;
+    const rect=referenceHero.getBoundingClientRect();
+    const nx=Math.max(-1,Math.min(1,(event.clientX-rect.left)/rect.width*2-1));
+    const ny=Math.max(-1,Math.min(1,(event.clientY-rect.top)/rect.height*2-1));
+    // Camera pans toward the pointer; the picture itself shifts opposite.
+    targetX=-nx*Math.min(14,rect.width*.008);
+    targetY=-ny*Math.min(4,rect.height*.005);
+    schedulePan();
+  },{passive:true});
+  referenceHero.addEventListener('pointerleave',resetPan);
+  header.addEventListener('pointerenter',resetPan);
+  window.addEventListener('blur',resetPan);
+  document.addEventListener('pointerout',event=>{if(!event.relatedTarget)resetPan();});
+  mousePan.addEventListener('change',()=>{
+    if(!mousePan.matches){
+      cancelAnimationFrame(panFrame);panFrame=0;panX=panY=targetX=targetY=0;
+      referenceHero.style.setProperty('--hero-pointer-x','0px');
+      referenceHero.style.setProperty('--hero-pointer-y','0px');
+    }
+  });
   const slides = [...referenceHero.querySelectorAll('[data-project-slide]')];
   const previous = referenceHero.querySelector('.hero-back');
   const next = referenceHero.querySelector('.hero-forward');
