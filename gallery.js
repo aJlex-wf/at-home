@@ -135,17 +135,26 @@ if (referenceHero) {
     for(const button of [previous,next]){
       if(button.hidden)continue;
       try{
-        const box=button.getBoundingClientRect();
-        const cx=(box.left+box.width/2-rect.left-ox)/scale;
-        const cy=(box.top+box.height/2-rect.top-oy)/scale;
-        const sw=22/scale, sh=26/scale;
+        // Sample along the actual chevron, not the surrounding rectangle.
+        const path=button.querySelector('path');
+        const matrix=path.getScreenCTM();
+        const length=path.getTotalLength();
         ctx.clearRect(0,0,12,14);
-        ctx.drawImage(img,Math.max(0,cx-sw/2),Math.max(0,cy-sh/2),sw,sh,0,0,12,14);
-        const pixels=ctx.getImageData(0,0,12,14).data;
-        let l=0;
-        for(let i=0;i<pixels.length;i+=4) l+=luminance(pixels[i],pixels[i+1],pixels[i+2]);
-        l/=pixels.length/4;
-        button.style.setProperty('--adaptive-arrow',l>.20?'#24221e':'#fffdf6');
+        for(let i=0;i<12;i++){
+          const point=path.getPointAtLength(length*i/11).matrixTransform(matrix);
+          const sx=(point.x-rect.left-ox)/scale;
+          const sy=(point.y-rect.top-oy)/scale;
+          const radius=1.5/scale;
+          ctx.drawImage(img,Math.max(0,sx-radius),Math.max(0,sy-radius),radius*2,radius*2,i,0,1,1);
+        }
+        const pixels=ctx.getImageData(0,0,12,1).data;
+        const vals=[];
+        for(let i=0;i<pixels.length;i+=4) vals.push(luminance(pixels[i],pixels[i+1],pixels[i+2]));
+        vals.sort((a,b)=>a-b);
+        const median=(vals[5]+vals[6])/2;
+        // A chevron crossing a sharp light-dark boundary is best inverted locally.
+        if(vals[10]-vals[1]>.55){button.classList.remove('sampled-contrast');continue;}
+        button.style.setProperty('--adaptive-arrow',median>.20?'#24221e':'#fffdf6');
         button.classList.add('sampled-contrast');
       }catch{button.classList.remove('sampled-contrast');}
     }
