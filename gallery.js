@@ -155,6 +155,7 @@ if (portfolio) {
     const hash=location.hash.slice(1);
     if (!['projects','commercial','residential','top',''].includes(hash)) return;
     const active = ['commercial','residential'].includes(hash) ? hash : 'all';
+    if (active === 'all') delete portfolio.dataset.activeFilter; else portfolio.dataset.activeFilter = active;
     cards.forEach(card => { card.hidden = active !== 'all' && card.dataset.category !== active; });
     filters.forEach(link => { if(link.dataset.filter===active)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current'); });
     status.textContent = 'Проектов: ' + cards.filter(card=>!card.hidden).length;
