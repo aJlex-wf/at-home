@@ -789,7 +789,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .at-home-header .desktop-nav a,.at-home-header .collection-nav { font-family:var(--sans); font-size:var(--navigation-size); font-weight:500; letter-spacing:.11em; text-transform:uppercase; line-height:1.45; }
 .at-home-header .collection-nav span { font-size:1em; }
 .at-home-header .mobile-menu summary,.at-home-header .mobile-menu a { font-family:var(--sans); font-size:13px; font-weight:500; letter-spacing:.08em; }
-.project-slide::after { background:rgba(72,63,52,.28); }
+.project-slide::after { background:rgba(72,63,52,.32); }
 .project-slide-title { font-family:var(--sans); font-size:clamp(13px,1.05vw,16px); font-weight:500; line-height:1.55; letter-spacing:.16em; text-transform:uppercase; bottom:clamp(48px,10.5vh,110px); text-shadow:0 1px 5px #17130e88; }
 .project-slide.is-entering.from-right,.project-slide.is-entering.from-left { animation-duration:1.15s; animation-timing-function:cubic-bezier(.36,.1,.24,1); }
 @media(max-width:520px) { .project-slide-title { font-size:13px; letter-spacing:.12em; bottom:42px; } .at-home-header .at-home-wordmark {font-size:21px;} }
