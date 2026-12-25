@@ -831,6 +831,12 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .project-dialog .modal-previous { top:50%; left:max(12px,env(safe-area-inset-left)); transform:translateY(-50%); }
 .project-dialog .modal-next { top:50%; right:max(12px,env(safe-area-inset-right)); transform:translateY(-50%); }
 @media(hover:hover) { .project-dialog button:hover { opacity:.62; } }
+@media(min-width:681px) {
+  .project-dialog { --gallery-control-inset:clamp(32px,4vw,70px); }
+  .project-dialog .modal-close { top:max(28px,env(safe-area-inset-top)); right:max(var(--gallery-control-inset),env(safe-area-inset-right)); }
+  .project-dialog .modal-previous { left:max(var(--gallery-control-inset),env(safe-area-inset-left)); }
+  .project-dialog .modal-next { right:max(var(--gallery-control-inset),env(safe-area-inset-right)); }
+}
 @media(max-width:680px) {
   .project-dialog button { width:44px; height:44px; }
   .project-dialog button svg { width:24px; height:24px; }
