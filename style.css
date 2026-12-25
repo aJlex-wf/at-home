@@ -789,14 +789,14 @@ body:has(.viewer[open]) { overflow: hidden; }
 .at-home-header .desktop-nav a,.at-home-header .collection-nav { font-family:var(--sans); font-size:var(--navigation-size); font-weight:500; letter-spacing:.11em; text-transform:uppercase; line-height:1.45; }
 .at-home-header .collection-nav span { font-size:1em; }
 .at-home-header .mobile-menu summary,.at-home-header .mobile-menu a { font-family:var(--sans); font-size:13px; font-weight:500; letter-spacing:.08em; }
-.project-slide::after { background:rgba(33,28,21,.36); }
+.project-slide::after { background:rgba(72,63,52,.28); }
 .project-slide-title { font-family:var(--sans); font-size:clamp(13px,1.05vw,16px); font-weight:500; line-height:1.55; letter-spacing:.16em; text-transform:uppercase; bottom:clamp(48px,10.5vh,110px); text-shadow:0 1px 5px #17130e88; }
 .project-slide.is-entering.from-right,.project-slide.is-entering.from-left { animation-duration:1.15s; animation-timing-function:cubic-bezier(.36,.1,.24,1); }
 @media(max-width:520px) { .project-slide-title { font-size:13px; letter-spacing:.12em; bottom:42px; } .at-home-header .at-home-wordmark {font-size:21px;} }
 /* Frame-free gallery floating above the softly blurred project page. */
 body:has(.project-dialog[open]) { overflow:hidden; }
 .project-dialog {
-  position:fixed; inset:0; width:min(92vw,1680px); height:85dvh;
+  position:fixed; inset:0; width:min(86vw,1550px); height:78dvh;
   max-width:none; max-height:none; margin:auto; padding:0; border:0;
   color:#fffdf6; background:transparent; overflow:visible;
 }
@@ -805,12 +805,22 @@ body:has(.project-dialog[open]) { overflow:hidden; }
   -webkit-backdrop-filter:blur(16px);
   backdrop-filter:blur(16px);
 }
-@media(max-width:680px) { .project-dialog { width:94vw; height:87dvh; } }
-.project-dialog[open] { animation:project-dialog-in .3s ease both; }
-@keyframes project-dialog-in { from{opacity:0} to{opacity:1} }
+@media(max-width:680px) { .project-dialog { width:92vw; height:84dvh; } }
+.project-dialog[open]::backdrop { animation:gallery-backdrop-in .48s ease-out backwards; }
+.project-dialog[open] .modal-photo { animation:gallery-photo-in .58s cubic-bezier(.22,1,.36,1) backwards; }
+.project-dialog[open] button,.project-dialog[open] .modal-count { animation:gallery-controls-in .28s ease-out .14s backwards; }
+@keyframes gallery-backdrop-in {
+  from { background:rgba(22,20,17,0); -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px); }
+  to { background:rgba(22,20,17,.47); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
+}
+@keyframes gallery-photo-in {
+  from { opacity:0; transform:translateY(12px) scale(.94); }
+  to { opacity:1; transform:none; }
+}
+@keyframes gallery-controls-in { from{opacity:0} to{opacity:1} }
 .project-dialog-stage,.modal-photo { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; }
 .project-dialog-stage { touch-action:pan-y pinch-zoom; }
-.project-dialog-stage .modal-photo img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; object-position:center; }
+.project-dialog-stage .modal-photo img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; object-position:center; border-radius:5px; box-shadow:0 12px 50px #0003; }
 .project-dialog button {
   position:absolute; z-index:1; display:grid; place-items:center;
   width:52px; height:52px; padding:0; border:0; background:none;
@@ -829,7 +839,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
   .project-dialog .modal-previous { left:max(2px,env(safe-area-inset-left)); }
   .project-dialog .modal-next { right:max(2px,env(safe-area-inset-right)); }
 }
-@media(prefers-reduced-motion:reduce) { .project-dialog[open],.project-slide.is-entering { animation:none; } .project-dialog button { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .project-dialog[open]::backdrop,.project-dialog[open] .modal-photo,.project-dialog[open] button,.project-dialog[open] .modal-count,.project-slide.is-entering { animation:none; } .project-dialog button { transition:none; } }
 
 /* Refined lighter typography and clean, consistently white chevrons. */
 .at-home-header .at-home-wordmark,.at-home-header.site-header.is-scrolled .at-home-wordmark { font-weight:300; }
