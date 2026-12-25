@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#26221e">
   <title>at home — студия дизайна интерьеров</title>
   <link rel="icon" href="assets/at-home-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=editorial-polish-4">
-  <script src="gallery.js?v=editorial-polish-5" defer></script>
+  <link rel="stylesheet" href="style.css?v=typography-gallery-6">
+  <script src="gallery.js?v=typography-gallery-6" defer></script>
 </head>
 <body id="top" class="home-page reference-home">
   <header class="site-header at-home-header">
@@ -120,7 +120,24 @@
   <button class="round previous" type="button" aria-label="Предыдущий кадр">←</button>
   <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
   <button class="round next" type="button" aria-label="Следующий кадр">→</button>
-</dialog></main>
+</dialog>
+<template id="hero-gallery-panorama"><a href="assets/651275.webp"></a><a href="assets/651276.webp"></a><a href="assets/651277.webp"></a></template>
+<template id="hero-gallery-castle"><a href="assets/651364.webp"></a><a href="assets/651361.webp"></a><a href="assets/651367.webp"></a><a href="assets/651370.webp"></a><a href="assets/651363.webp"></a><a href="assets/651369.webp"></a></template>
+<dialog class="project-dialog" aria-labelledby="modal-project-title">
+  <div class="project-dialog-inner">
+    <header class="project-dialog-header">
+      <h2 id="modal-project-title"></h2>
+      <button type="button" class="modal-close" aria-label="Закрыть галерею" autofocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="project-dialog-stage">
+      <button type="button" class="modal-previous" aria-label="Предыдущая фотография"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <figure class="modal-photo"><img alt=""></figure>
+      <button type="button" class="modal-next" aria-label="Следующая фотография"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <footer class="project-dialog-footer"><span class="modal-count" aria-live="polite"></span><div class="modal-pagination" aria-label="Выбрать фотографию"></div></footer>
+  </div>
+</dialog>
+</main>
   <footer class="footer at-home-footer shell">
     <a class="brand at-home-wordmark" href="#top">AT HOME</a>
     <nav aria-label="Разделы сайта"><a href="#projects">Все проекты</a><a href="#residential">Жилые помещения</a><a href="#commercial">Коммерция</a><a href="#studio">Студия</a><a href="#carpets">Коллекция ковров</a></nav>
