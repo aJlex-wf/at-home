@@ -924,3 +924,20 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 /* Subtle on-scroll reveal: portfolio naturally covers the image at its lower edge. */
 .reference-hero .project-slide img { transform:translate3d(0,var(--hero-parallax,0px),0); }
 @media(prefers-reduced-motion:reduce) { .reference-hero .project-slide img { transform:none; } }
+
+/* Approved editorial title and quiet, static photographic grain. */
+.reference-hero .project-slide::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background-image:url(assets/hero-grain.png); background-size:192px 192px;
+  opacity:.15; mix-blend-mode:soft-light;
+}
+.reference-hero .project-slide-title {
+  left:clamp(24px,2.7vw,50px); bottom:clamp(32px,6.1vh,68px);
+  width:auto; max-width:76%; transform:none; text-align:left; z-index:5;
+  font-size:clamp(24px,2.35vw,44px); font-weight:400;
+  letter-spacing:-.035em; text-transform:none; line-height:1.13;
+  text-shadow:0 1px 5px #17130e88;
+}
+@media(max-width:520px) {
+  .reference-hero .project-slide-title { font-size:clamp(19px,5.1vw,25px); }
+}
