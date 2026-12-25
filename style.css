@@ -999,3 +999,20 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 /* Pointer users close the gallery by clicking the blurred backdrop. Keep a keyboard-only close action. */
 .project-dialog .modal-close { width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .project-dialog .modal-close:focus-visible { width:auto; height:38px; padding:0 12px; clip-path:none; background:rgba(72,63,52,.76); font-size:12px; outline:1px solid currentColor; }
+
+/* Editorial grid: the two-column image and adjacent one-column images share a baseline. */
+@media(min-width:851px) {
+  .portfolio:not([data-active-filter]) .portfolio-grid {
+    --portfolio-column-gap:clamp(13px,1.65vw,25px);
+    column-gap:var(--portfolio-column-gap);
+    container-type:inline-size;
+  }
+  .portfolio:not([data-active-filter]) .portfolio-wide .portfolio-image {
+    aspect-ratio:auto;
+    height:calc((100cqw - 3 * var(--portfolio-column-gap)) / 3);
+  }
+}
+/* Filtered layouts have equally wide cards, so their images share one ratio. */
+@media(min-width:681px) {
+  .portfolio[data-active-filter] .portfolio-grid .portfolio-image { aspect-ratio:4/3; }
+}
