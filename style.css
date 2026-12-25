@@ -846,8 +846,8 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .at-home-header .desktop-nav a,.at-home-header .collection-nav,.at-home-header .mobile-menu summary,.at-home-header .mobile-menu a,.project-slide-title { font-weight:400; }
 .portfolio-caption h3 { font-weight:400; }
 .hero-arrow { color:#fffdf6; mix-blend-mode:normal; background:none; filter:none; }
-.hero-arrow svg { width:29px; height:29px; filter:drop-shadow(0 1px 1px rgba(20,18,15,.8)); }
-.hero-arrow svg path { stroke-width:2.45; }
+.hero-arrow svg { width:29px; height:29px; filter:drop-shadow(0 1px 1px rgba(20,18,15,.5)); }
+.hero-arrow svg path { stroke-width:1.65; }
 @media(max-width:520px) { .hero-arrow svg{width:26px;height:26px;} }
 
 /* Open, reference-inspired category navigation; the photo remains full-bleed. */
@@ -934,12 +934,12 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .reference-hero .project-slide-title {
   left:clamp(24px,2.7vw,50px); bottom:clamp(32px,6.1vh,68px);
   width:auto; max-width:76%; transform:none; text-align:left; z-index:5;
-  font-size:clamp(24px,2.35vw,44px); font-weight:400;
+  font-size:clamp(24px,2.35vw,44px); font-weight:300;
   letter-spacing:-.035em; text-transform:none; line-height:1.13;
   text-shadow:0 1px 5px #17130e88;
 }
 @media(max-width:520px) {
-  .reference-hero .project-slide-title { font-size:clamp(19px,5.1vw,25px); }
+  .reference-hero .project-slide-title { font-size:clamp(19px,5.1vw,25px); font-weight:350; }
 }
 
 /* One quiet entrance on initial load: paper-to-photo, then soft type reveal. */
