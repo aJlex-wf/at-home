@@ -793,14 +793,19 @@ body:has(.viewer[open]) { overflow: hidden; }
 .project-slide-title { font-family:var(--sans); font-size:clamp(13px,1.05vw,16px); font-weight:500; line-height:1.55; letter-spacing:.16em; text-transform:uppercase; bottom:clamp(48px,10.5vh,110px); text-shadow:0 1px 5px #17130e88; }
 .project-slide.is-entering.from-right,.project-slide.is-entering.from-left { animation-duration:1.15s; animation-timing-function:cubic-bezier(.36,.1,.24,1); }
 @media(max-width:520px) { .project-slide-title { font-size:13px; letter-spacing:.12em; bottom:42px; } .at-home-header .at-home-wordmark {font-size:21px;} }
-/* Full-screen gallery: no surrounding panel, labels or reserved picture margins. */
+/* Frame-free gallery floating above the softly blurred project page. */
 body:has(.project-dialog[open]) { overflow:hidden; }
 .project-dialog {
-  position:fixed; inset:0; width:100vw; height:100dvh;
-  max-width:none; max-height:none; margin:0; padding:0; border:0;
-  color:#fffdf6; background:#26231f; overflow:hidden;
+  position:fixed; inset:0; width:min(92vw,1680px); height:85dvh;
+  max-width:none; max-height:none; margin:auto; padding:0; border:0;
+  color:#fffdf6; background:transparent; overflow:visible;
 }
-.project-dialog::backdrop { background:#26231f; }
+.project-dialog::backdrop {
+  background:rgba(22,20,17,.47);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+@media(max-width:680px) { .project-dialog { width:94vw; height:87dvh; } }
 .project-dialog[open] { animation:project-dialog-in .3s ease both; }
 @keyframes project-dialog-in { from{opacity:0} to{opacity:1} }
 .project-dialog-stage,.modal-photo { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; min-width:0; min-height:0; }
@@ -815,7 +820,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .project-dialog .modal-close { top:max(16px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right)); }
 .project-dialog .modal-previous { top:50%; left:max(12px,env(safe-area-inset-left)); transform:translateY(-50%); }
 .project-dialog .modal-next { top:50%; right:max(12px,env(safe-area-inset-right)); transform:translateY(-50%); }
-.project-dialog .modal-count { position:absolute; z-index:1; bottom:max(22px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:.12em; color:inherit; text-shadow:0 1px 2px #000b; pointer-events:none; }
+.project-dialog .modal-count { position:fixed; z-index:1; bottom:max(14px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:.12em; color:inherit; text-shadow:0 1px 2px #000b; pointer-events:none; }
 @media(hover:hover) { .project-dialog button:hover { opacity:.62; } }
 @media(max-width:680px) {
   .project-dialog button { width:44px; height:44px; }
@@ -866,11 +871,11 @@ body:has(.project-dialog[open]) { overflow:hidden; }
   .at-home-header .at-home-wordmark { font-size:clamp(19px,1.22vw,23px); letter-spacing:.16em; font-weight:400; }
   .at-home-header.site-header.is-scrolled .at-home-wordmark { font-size:clamp(18px,1.15vw,22px); font-weight:400; }
   .at-home-header .desktop-nav { gap:clamp(21px,1.72vw,32px); }
-  .at-home-header .desktop-nav a,.at-home-header .collection-nav { font-size:var(--navigation-size); font-weight:600; letter-spacing:.115em; line-height:1.35; }
+  .at-home-header .desktop-nav a,.at-home-header .collection-nav { font-size:var(--navigation-size); font-weight:500; letter-spacing:.115em; line-height:1.35; }
   .at-home-header .desktop-nav .nav-group-heading { gap:0; }
   .at-home-header .desktop-nav .nav-group.is-open > .nav-group-heading > a { opacity:.63; }
   .at-home-header .desktop-nav .nav-subcategories { padding-top:17px; padding-right:8px; }
-  .at-home-header .desktop-nav .nav-subcategories a { font-size:var(--navigation-size); font-weight:600; letter-spacing:.115em; line-height:1.4; padding:7px 0; }
+  .at-home-header .desktop-nav .nav-subcategories a { font-size:var(--navigation-size); font-weight:500; letter-spacing:.115em; line-height:1.4; padding:7px 0; }
   .reference-home .at-home-header:not(.is-scrolled) .desktop-nav { text-shadow:none; }
   .at-home-header.is-scrolled .desktop-nav .nav-subcategories,.reference-case .at-home-header .desktop-nav .nav-subcategories { padding-top:14px; }
 }
