@@ -250,15 +250,12 @@ if (portfolio) {
 /* Open a featured project in an immersive gallery without losing the home page. */
 const projectDialog = document.querySelector('.project-dialog');
 if (projectDialog) {
-  const panel=projectDialog.querySelector('.project-dialog-inner');
   const picture=projectDialog.querySelector('.modal-photo img');
-  const title=projectDialog.querySelector('#modal-project-title');
   const counter=projectDialog.querySelector('.modal-count');
-  const pagination=projectDialog.querySelector('.modal-pagination');
   const prev=projectDialog.querySelector('.modal-previous');
   const next=projectDialog.querySelector('.modal-next');
   const close=projectDialog.querySelector('.modal-close');
-  let group=[], frame=0, opener=null, gesture;
+  let group=[], frame=0, opener=null, gesture, projectTitle='', modalSwipeTime=0;
   let request=0;
   const format=n=>String(n).padStart(2,'0');
   function select(index, immediately=false) {
@@ -267,11 +264,10 @@ if (projectDialog) {
     const seq=++request;
     frame=target;
     counter.textContent=format(frame+1)+' / '+format(group.length);
-    pagination.querySelectorAll('button').forEach((el,i)=>{if(i===frame)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});
     function render() {
       if(seq!==request)return;
       picture.src=group[target].href;
-      picture.alt=title.textContent+' · '+(target+1);
+      picture.alt=projectTitle+' · '+(target+1);
       picture.style.opacity='1';
       if(!immediately&&!reducedMotion.matches)picture.animate([{opacity:.65},{opacity:1}],{duration:280,easing:'ease-out'});
       for(const i of [target+1,target-1]) {const preload=new Image();preload.src=group[(i+group.length)%group.length].href;}
@@ -291,15 +287,9 @@ if (projectDialog) {
       group=[...template.content.querySelectorAll('a')];
       if(!group.length)return;
       opener=slide;
-      title.textContent=slide.querySelector('.project-slide-title').textContent;
-      pagination.replaceChildren();
-      group.forEach((entry,i)=>{
-        const thumb=document.createElement('button');thumb.type='button';
-        thumb.setAttribute('aria-label','Фотография '+(i+1));
-        const preview=document.createElement('img');preview.src=entry.href;preview.alt='';preview.loading='lazy';preview.decoding='async';
-        const number=document.createElement('span');number.className='modal-thumb-number';number.textContent=format(i+1);
-        thumb.append(preview,number);thumb.addEventListener('click',()=>select(i));pagination.append(thumb);
-      });
+      projectTitle=slide.querySelector('.project-slide-title').textContent;
+      projectDialog.setAttribute('aria-label', 'Фотографии проекта: '+projectTitle);
+      modalSwipeTime=0;
       select(0,true);
       projectDialog.showModal();
     });
@@ -307,13 +297,13 @@ if (projectDialog) {
   prev.addEventListener('click',()=>select(frame-1));
   next.addEventListener('click',()=>select(frame+1));
   close.addEventListener('click',()=>projectDialog.close());
-  projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)projectDialog.close();});
+  projectDialog.addEventListener('click',e=>{if(Date.now()-modalSwipeTime>350 && (e.target===projectDialog||e.target.matches('.project-dialog-stage,.modal-photo')))projectDialog.close();});
   projectDialog.addEventListener('close',()=>{request++;picture.removeAttribute('src');opener?.focus({preventScroll:true});});
   projectDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(frame+(e.key==='ArrowRight'?1:-1));}});
   const stage=projectDialog.querySelector('.project-dialog-stage');
   stage.addEventListener('pointerdown',e=>{gesture=e.pointerType==='touch'&&e.isPrimary&&!e.target.closest('button')?[e.clientX,e.clientY]:undefined;});
   stage.addEventListener('pointercancel',()=>{gesture=undefined;});
-  stage.addEventListener('pointerup',e=>{if(!gesture)return;const x=e.clientX-gesture[0],y=e.clientY-gesture[1];gesture=undefined;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.25)select(frame-Math.sign(x));});
+  stage.addEventListener('pointerup',e=>{if(!gesture)return;const x=e.clientX-gesture[0],y=e.clientY-gesture[1];gesture=undefined;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.25){modalSwipeTime=Date.now();select(frame-Math.sign(x));}});
 }
 
 
