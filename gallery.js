@@ -83,6 +83,14 @@ navGroups.forEach(group => {
 document.addEventListener('pointerdown', event => { if (!event.target.closest('[data-nav-group]')) closeNavGroups(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNavGroups(); });
 menu?.addEventListener('toggle', () => { if (!menu.open) closeNavGroups(); });
+// A tap beyond the open mobile navigation dismisses it without opening a photo underneath.
+document.addEventListener('click', event => {
+  if (!menu?.open || !window.matchMedia('(max-width:850px)').matches || header.contains(event.target)) return;
+  event.preventDefault(); event.stopPropagation(); menu.open = false;
+}, true);
+window.matchMedia('(max-width:850px)').addEventListener('change', event => {
+  if (!event.matches && menu?.open) menu.open = false;
+});
 
 const viewer = document.querySelector('.viewer');
 const image = viewer.querySelector('img');
