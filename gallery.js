@@ -283,15 +283,73 @@ if (projectDialog) {
   const close=projectDialog.querySelector('.modal-close');
   let group=[], frame=0, opener=null, gesture, projectTitle='', modalSwipeTime=0;
   let request=0;
+  let galleryGeneration=0, frameCache=new Map();
   const format=n=>String(n).padStart(2,'0');
+
+  // Retain already downloaded images for the open gallery. A direct click can
+  // promote a background request instead of issuing a second image request.
+  function loadFrame(index, priority='low') {
+    const photo=group[(index+group.length)%group.length];
+    const url=new URL(photo.getAttribute('href'),document.baseURI).href;
+    const cache=frameCache;
+    let entry=cache.get(url);
+    if(entry){
+      if(priority==='high'&&!entry.ready)entry.image.fetchPriority='high';
+      return entry;
+    }
+    const image=new Image();
+    image.decoding='async';
+    image.fetchPriority=priority;
+    entry={image,ready:false,promise:null};
+    cache.set(url,entry);
+    entry.promise=new Promise(resolve=>{
+      let settled=false;
+      const finish=()=>{
+        if(settled)return;
+        settled=true;
+        entry.ready=Boolean(image.naturalWidth);
+        if(!entry.ready&&cache.get(url)===entry)cache.delete(url);
+        resolve(entry.ready);
+      };
+      image.onload=finish;
+      image.onerror=finish;
+      image.src=url;
+      if(image.complete)finish();
+    });
+    return entry;
+  }
+
+  // Warm only the selected project's remaining frames, with two background
+  // workers. The generation guard stops scheduling when the gallery closes.
+  function warmProject(generation) {
+    if(navigator.connection?.saveData)return;
+    const count=group.length;
+    const queue=[];
+    for(let distance=1;distance<count;distance++){
+      const left=(count-distance)%count;
+      if(!queue.includes(distance))queue.push(distance);
+      if(!queue.includes(left))queue.push(left);
+    }
+    let position=0;
+    async function worker(){
+      while(generation===galleryGeneration&&projectDialog.open&&position<queue.length){
+        const index=queue[position++];
+        await loadFrame(index,'low').promise;
+      }
+    }
+    void worker();
+    void worker();
+  }
+
   function select(index, immediately=false) {
     if(!group.length)return;
     const target=(index+group.length)%group.length;
     const seq=++request;
     frame=target;
-    counter.textContent=format(frame+1)+' / '+format(group.length);
+    const entry=loadFrame(target,'high');
     function render() {
       if(seq!==request)return;
+      counter.textContent=format(target+1)+' / '+format(group.length);
       if(dots){
         const focusWithin=dots.contains(document.activeElement);
         if(dots.children.length!==group.length){
@@ -316,13 +374,11 @@ if (projectDialog) {
       picture.src=group[target].href;
       picture.alt=projectTitle+' · '+(target+1);
       picture.style.opacity='1';
-      if(!immediately&&!reducedMotion.matches)picture.animate([{opacity:.65},{opacity:1}],{duration:280,easing:'ease-out'});
-      for(const i of [target+1,target-1]) {const preload=new Image();preload.src=group[(i+group.length)%group.length].href;}
+      if(!immediately&&!reducedMotion.matches)picture.animate([{opacity:.85},{opacity:1}],{duration:150,easing:'ease-out'});
+      for(const i of [target+1,target-1])loadFrame(i,'low');
     }
-    if(immediately){render();return;}
-    const preload=new Image();
-    preload.onload=render;preload.onerror=render;preload.src=group[target].href;
-    if(preload.complete)render();
+    if(immediately||entry.ready){render();return;}
+    entry.promise.then(render);
   }
   for(const link of document.querySelectorAll('.project-slide, .portfolio-link')){
     link.addEventListener('click',event=>{
@@ -334,12 +390,15 @@ if (projectDialog) {
       if(!newGroup.length)return;
       event.preventDefault();
       group=newGroup;
+      frameCache=new Map();
+      const generation=++galleryGeneration;
       opener=link;
       projectTitle=link.querySelector('.project-slide-title, .portfolio-caption h3').textContent.trim();
       projectDialog.setAttribute('aria-label', 'Фотографии проекта: '+projectTitle);
       modalSwipeTime=0;
       select(0,true);
       projectDialog.showModal();
+      requestAnimationFrame(()=>warmProject(generation));
     });
   }
   dots?.addEventListener('click',event=>{
@@ -350,7 +409,13 @@ if (projectDialog) {
   next.addEventListener('click',()=>select(frame+1));
   close.addEventListener('click',()=>projectDialog.close());
   projectDialog.addEventListener('click',e=>{if(Date.now()-modalSwipeTime>350 && (e.target===projectDialog||e.target.matches('.project-dialog-stage,.modal-photo')))projectDialog.close();});
-  projectDialog.addEventListener('close',()=>{request++;picture.removeAttribute('src');opener?.focus({preventScroll:true});});
+  projectDialog.addEventListener('close',()=>{
+    request++;
+    galleryGeneration++;
+    frameCache.clear();
+    picture.removeAttribute('src');
+    opener?.focus({preventScroll:true});
+  });
   projectDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(frame+(e.key==='ArrowRight'?1:-1));}});
   const stage=projectDialog.querySelector('.project-dialog-stage');
   stage.addEventListener('pointerdown',e=>{gesture=e.pointerType==='touch'&&e.isPrimary&&!e.target.closest('button')?[e.clientX,e.clientY]:undefined;});
