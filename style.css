@@ -179,7 +179,7 @@ h2 { font-size: clamp(37px, 6vw, 88px); }
 .case-header > p { max-width: 40ch; color: var(--muted); }
 .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 52px); align-items: start; }
 .photo { display: block; overflow: hidden; cursor: zoom-in; background: #d0c4b5; }
-.photo img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 10; object-fit: cover; }
+.photo img { display: block; width: 100%; height: auto; object-fit: cover; }
 .frames figcaption { margin-top: 7px; color: var(--muted); font-size: 12px; }
 .next-project { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: clamp(40px, 7vw, 100px); border-top: 1px solid var(--line); padding-top: 22px; }
 .next-project .label { margin-bottom: 8px; color: var(--muted); }
@@ -656,7 +656,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .at-home-footer { flex-wrap:wrap; align-items:start; padding-block:30px; }
 .at-home-footer nav { display:flex; gap:10px 24px; flex-wrap:wrap; font-size:12px; }
 .at-home-footer .at-home-wordmark { font-size:27px; }
-.panorama-case .frames .photo img { aspect-ratio:auto; object-fit:contain; }
+.panorama-case .frames .photo img { object-fit:contain; }
 @media(max-width:850px) {
   .at-home-header.site-header { grid-template-columns:1fr auto; gap:12px; padding-block:18px; }
   .at-home-header .desktop-nav,.at-home-header .collection-nav { display:none; }
@@ -764,7 +764,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .hero-arrow svg { width:27px; height:27px; }
 .reference-case .frames { align-items:start; gap:clamp(28px,4.7vw,72px) clamp(16px,2.4vw,36px); }
 .reference-case .frames .photo { background:none; }
-.reference-case .frames .photo img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.reference-case .frames .photo img { width:100%; height:auto; object-fit:contain; }
 .reference-case .frames > .frame-wide,.reference-case .frames > figure:has(.frame-wide) { grid-column:1/-1; }
 .reference-case .frames figcaption { margin-top:10px; font-size:11px; color:var(--muted); letter-spacing:.025em; }
 .reference-case .case-header { gap:clamp(18px,4vw,56px); padding-bottom:clamp(26px,4.5vw,68px); }
@@ -1216,7 +1216,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 .reference-case .editorial-frames .case-row.portrait-pair { width:68%; align-self:center; }
 .reference-case .editorial-frames .case-row.portrait-single { width:34%; align-self:center; }
 .reference-case .editorial-frames .case-row > * { min-width:0; margin:0; }
-.reference-case .editorial-frames .photo img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.reference-case .editorial-frames .photo img { width:100%; height:auto; object-fit:contain; }
 .reference-case .editorial-frames .photo { cursor:zoom-in; }
 @media(max-width:680px) {
   .reference-case .case { --edge:18px; }
@@ -1250,3 +1250,35 @@ html.lenis.lenis-stopped:has(.project-dialog[open]) { overflow:hidden; }
   border-bottom-color:rgba(52,51,47,.4);
   border-bottom-color:color-mix(in srgb,currentColor 40%,transparent);
 }
+
+/* A quiet, warm paper placeholder behind incomplete photographs. */
+:is(.reference-home,.reference-case) :is(.portfolio-image,.editorial-frames .photo,.carpet-image,.contact-photo) {position:relative;}
+:is(.reference-home,.reference-case) :is(.project-slide,.portfolio-image,.editorial-frames .photo,.carpet-image,.contact-photo,.modal-photo).is-photo-loading {background-color:#e4ded2;}
+:is(.reference-home,.reference-case) .is-photo-loading > img {visibility:hidden;}
+:is(.reference-home,.reference-case) .is-photo-loading::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:1; mix-blend-mode:normal;
+  background-image:linear-gradient(110deg,transparent 35%,rgba(255,253,246,.35) 50%,transparent 65%);
+  background-repeat:no-repeat; background-size:240% 100%; background-position:120% 0;
+}
+@media(prefers-reduced-motion:no-preference) {
+  :is(.reference-home,.reference-case) .is-photo-loading.is-skeleton-visible::before {
+    animation:photo-skeleton-glide 2s ease-in-out .18s infinite;
+  }
+}
+@keyframes photo-skeleton-glide {
+  from {background-position:120% 0;}
+  to {background-position:-120% 0;}
+}
+.reference-hero .project-slide.is-photo-loading::after {opacity:0;}
+/* Keep the first-screen placeholder visible during the existing entrance. */
+.home-intro-pending .reference-hero:has(.project-slide:not([hidden]).is-photo-loading) {
+  background-color:#e4ded2;
+  background-image:linear-gradient(110deg,transparent 35%,rgba(255,253,246,.35) 50%,transparent 65%);
+  background-repeat:no-repeat; background-size:240% 100%; background-position:120% 0;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .home-intro-pending .reference-hero:has(.project-slide:not([hidden]).is-photo-loading) {
+    animation:photo-skeleton-glide 2s ease-in-out .18s infinite;
+  }
+}
+.reference-home:has(.reference-hero .project-slide:not([hidden]).is-photo-loading) .at-home-header.site-header:not(.is-scrolled) {color:var(--ink);}

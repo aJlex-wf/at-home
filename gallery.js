@@ -1,4 +1,28 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* Warm, lightweight placeholders: only pending, visible photographs shimmer.
+   Loaded photos appear immediately and keep their original intrinsic dimensions. */
+const skeletonObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle('is-skeleton-visible', entry.isIntersecting);
+}) : null;
+function updatePhotoSkeleton(img) {
+  const frame=img.parentElement;
+  const pending=Boolean(img.getAttribute('src')) && !img.complete;
+  frame.classList.toggle('is-photo-loading',pending);
+  if(pending){
+    if(skeletonObserver)skeletonObserver.observe(frame);
+    else frame.classList.add('is-skeleton-visible');
+  }else{
+    skeletonObserver?.unobserve(frame);
+    frame.classList.remove('is-skeleton-visible');
+  }
+}
+function watchPhotoSkeleton(img) {
+  img.addEventListener('load',()=>updatePhotoSkeleton(img));
+  img.addEventListener('error',()=>updatePhotoSkeleton(img));
+  updatePhotoSkeleton(img);
+}
+document.querySelectorAll('.project-slide > img, .portfolio-image > img, .editorial-frames .photo > img, .carpet-image > img, .contact-photo > img').forEach(watchPhotoSkeleton);
 const track = document.querySelector('.track');
 
 if (track) {
@@ -274,6 +298,7 @@ if (portfolio) {
 const projectDialog = document.querySelector('.project-dialog');
 if (projectDialog) {
   const picture=projectDialog.querySelector('.modal-photo img');
+  watchPhotoSkeleton(picture);
   picture.addEventListener('load',()=>{
     if(picture.naturalWidth&&picture.naturalHeight)
       projectDialog.style.setProperty('--gallery-aspect',String(picture.naturalWidth/picture.naturalHeight));
@@ -390,6 +415,7 @@ if (projectDialog) {
       }
       if(group[target].dataset.aspect)projectDialog.style.setProperty('--gallery-aspect',group[target].dataset.aspect);
       picture.src=group[target].href;
+      updatePhotoSkeleton(picture);
       picture.alt=projectTitle+' · '+(target+1);
       picture.style.opacity='1';
       if(!immediately&&!reducedMotion.matches)picture.animate([{opacity:.85},{opacity:1}],{duration:150,easing:'ease-out'});
@@ -429,6 +455,7 @@ if (projectDialog) {
     galleryGeneration++;
     frameCache.clear();
     picture.removeAttribute('src');
+    updatePhotoSkeleton(picture);
     opener?.focus({preventScroll:true});
   });
   projectDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(frame+(e.key==='ArrowRight'?1:-1));}});
