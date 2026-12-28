@@ -277,6 +277,7 @@ if (projectDialog) {
       projectDialog.style.setProperty('--gallery-aspect',String(picture.naturalWidth/picture.naturalHeight));
   });
   const counter=projectDialog.querySelector('.modal-count');
+  const dots=projectDialog.querySelector('.modal-dots');
   const prev=projectDialog.querySelector('.modal-previous');
   const next=projectDialog.querySelector('.modal-next');
   const close=projectDialog.querySelector('.modal-close');
@@ -291,6 +292,12 @@ if (projectDialog) {
     counter.textContent=format(frame+1)+' / '+format(group.length);
     function render() {
       if(seq!==request)return;
+      if(dots){
+        if(dots.children.length!==group.length){
+          dots.replaceChildren(...group.map(()=>document.createElement('span')));
+        }
+        [...dots.children].forEach((dot,i)=>dot.classList.toggle('is-current',i===target));
+      }
       if(group[target].dataset.aspect)projectDialog.style.setProperty('--gallery-aspect',group[target].dataset.aspect);
       picture.src=group[target].href;
       picture.alt=projectTitle+' · '+(target+1);
