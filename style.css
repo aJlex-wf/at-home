@@ -1181,3 +1181,11 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:reduce) {
   .project-dialog :is(.modal-previous,.modal-next) { transition:none; }
 }
+/* The contact photograph moves gently inside its fixed editorial frame. */
+.contact-studio .contact-photo.has-scroll-parallax img {
+  transform:translate3d(0,var(--contact-parallax,0px),0) scale(1.13);
+  transform-origin:center;
+}
+@media (prefers-reduced-motion:reduce) {
+  .contact-studio .contact-photo.has-scroll-parallax img { transform:none; }
+}

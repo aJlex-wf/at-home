@@ -151,8 +151,24 @@ if (referenceHero) {
   // title, hit targets and next section retain their native document positions.
   let parallaxFrame=0;
   let previousOffset=-1;
+  const contactPhoto=document.querySelector('.contact-studio .contact-photo');
+  contactPhoto?.classList.add('has-scroll-parallax');
+  let previousContactOffset=null;
+  const updateContactParallax=()=>{
+    if(!contactPhoto)return;
+    const rect=contactPhoto.getBoundingClientRect();
+    const viewport=window.innerHeight;
+    const progress=Math.max(-1,Math.min(1,(viewport/2-rect.top-rect.height/2)/((viewport+rect.height)/2)));
+    // The 13% image overscan covers a full +/-6% vertical shift, with no gaps.
+    const offset=reducedMotion.matches?0:progress*rect.height*.06;
+    if(offset!==previousContactOffset){
+      contactPhoto.style.setProperty('--contact-parallax',offset.toFixed(2)+'px');
+      previousContactOffset=offset;
+    }
+  };
   const updateHeroParallax = () => {
     parallaxFrame=0;
+    updateContactParallax();
     const offset=reducedMotion.matches ? 0 : Math.min(Math.max(window.scrollY,0),referenceHero.offsetHeight)*.2;
     if (offset!==previousOffset) {
       referenceHero.style.setProperty('--hero-parallax', offset.toFixed(2)+'px');
