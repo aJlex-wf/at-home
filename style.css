@@ -1077,55 +1077,55 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 
 /* A single quiet, paper-coloured mobile navigation surface. */
 @media (max-width:850px) {
-  .reference-home .at-home-header.site-header:has(.mobile-menu[open]) {
+  :is(.reference-home,.reference-case) .at-home-header.site-header:has(.mobile-menu[open]) {
     background:var(--paper); color:var(--ink); text-shadow:none; transition:none;
   }
-  .reference-home .at-home-header .mobile-menu summary {
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu summary {
     display:flex; align-items:center; gap:11px; min-height:44px;
     margin-block:-10px; padding-block:8px; letter-spacing:.055em;
   }
-  .reference-home .mobile-menu summary span {
+  :is(.reference-home,.reference-case) .mobile-menu summary span {
     position:relative; display:block; width:19px; height:18px;
     font-size:0; transform:none;
   }
-  .reference-home .mobile-menu summary span::before,
-  .reference-home .mobile-menu summary span::after {
+  :is(.reference-home,.reference-case) .mobile-menu summary span::before,
+  :is(.reference-home,.reference-case) .mobile-menu summary span::after {
     content:""; position:absolute; left:0; top:8px; width:19px; height:1px;
     background:currentColor; transition:transform .18s ease;
   }
-  .reference-home .mobile-menu summary span::before { transform:translateY(-3px); }
-  .reference-home .mobile-menu summary span::after { transform:translateY(3px); }
-  .reference-home .mobile-menu[open] summary span { transform:none; }
-  .reference-home .mobile-menu[open] summary span::before { transform:rotate(45deg); }
-  .reference-home .mobile-menu[open] summary span::after { transform:rotate(-45deg); }
-  .reference-home .at-home-header .mobile-menu[open] nav {
+  :is(.reference-home,.reference-case) .mobile-menu summary span::before { transform:translateY(-3px); }
+  :is(.reference-home,.reference-case) .mobile-menu summary span::after { transform:translateY(3px); }
+  :is(.reference-home,.reference-case) .mobile-menu[open] summary span { transform:none; }
+  :is(.reference-home,.reference-case) .mobile-menu[open] summary span::before { transform:rotate(45deg); }
+  :is(.reference-home,.reference-case) .mobile-menu[open] summary span::after { transform:rotate(-45deg); }
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu[open] nav {
     gap:0; padding:0 clamp(24px,2.7vw,50px) 20px; border:0;
     max-height:calc(100dvh - 76px); overscroll-behavior:contain;
     animation:none;
   }
-  .reference-home .at-home-header .mobile-menu nav > * {
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu nav > * {
     flex:none; border-top:1px solid var(--line);
   }
-  .reference-home .at-home-header .mobile-menu nav > a,
-  .reference-home .at-home-header .mobile-menu .nav-group-heading > a {
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu nav > a,
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu .nav-group-heading > a {
     display:flex; align-items:center; min-height:57px;
     font-size:15px; letter-spacing:.055em; line-height:1.45;
   }
-  .reference-home .at-home-header .mobile-menu .nav-group-heading > a { flex:1; }
-  .reference-home .at-home-header .mobile-menu .nav-disclosure {
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu .nav-group-heading > a { flex:1; }
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu .nav-disclosure {
     margin-right:-9px; flex:none;
   }
-  .reference-home .at-home-header .mobile-menu .nav-subcategories {
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu .nav-subcategories {
     padding:0 0 12px 12px;
   }
-  .reference-home .at-home-header .mobile-menu .nav-subcategories a {
+  :is(.reference-home,.reference-case) .at-home-header .mobile-menu .nav-subcategories a {
     display:flex; align-items:center; min-height:42px; padding-block:8px;
     font-size:13px;
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  .reference-home .mobile-menu summary span::before,
-  .reference-home .mobile-menu summary span::after { transition:none; }
+  :is(.reference-home,.reference-case) .mobile-menu summary span::before,
+  :is(.reference-home,.reference-case) .mobile-menu summary span::after { transition:none; }
 }
 /* More readable mobile labels and discreet, consistent gallery controls. */
 @media (max-width:680px) {
@@ -1188,3 +1188,47 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 @media (prefers-reduced-motion:reduce) {
   .contact-studio .contact-photo.has-scroll-parallax img { transform:none; }
 }
+/* Editorial project pages: narrow gutters, uncropped photographs, balanced rows. */
+.reference-case .case {
+  --edge:clamp(18px,2.1vw,42px);
+  padding-top:clamp(32px,4vw,64px);
+}
+.reference-case .case-header {
+  padding-top:clamp(22px,3vw,42px);
+  padding-bottom:clamp(28px,3.8vw,54px);
+}
+.reference-case .case-header h1,.reference-case .case > h1 {
+  font-size:clamp(28px,3vw,46px);
+  line-height:1.16;
+}
+.reference-case .editorial-frames {
+  display:flex;
+  flex-direction:column;
+  gap:clamp(10px,1vw,18px);
+}
+.reference-case .editorial-frames .case-row {
+  display:grid;
+  grid-template-columns:var(--row-columns);
+  gap:clamp(10px,1vw,18px);
+  align-items:start;
+  width:100%;
+}
+.reference-case .editorial-frames .case-row.portrait-pair { width:68%; align-self:center; }
+.reference-case .editorial-frames .case-row.portrait-single { width:34%; align-self:center; }
+.reference-case .editorial-frames .case-row > * { min-width:0; margin:0; }
+.reference-case .editorial-frames .photo img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.reference-case .editorial-frames .photo { cursor:zoom-in; }
+@media(max-width:680px) {
+  .reference-case .case { --edge:18px; }
+  .reference-case .editorial-frames { gap:12px; }
+  .reference-case .editorial-frames .case-row,
+  .reference-case .editorial-frames .case-row.portrait-pair,
+  .reference-case .editorial-frames .case-row.portrait-single {
+    width:100%;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+}
+
+/* Two contacts, grouped typographically with the existing address below. */
+.studio-phone-list { display:flex; flex-direction:column; gap:5px; align-items:flex-start; }

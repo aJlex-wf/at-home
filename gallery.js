@@ -92,58 +92,6 @@ window.matchMedia('(max-width:850px)').addEventListener('change', event => {
   if (!event.matches && menu?.open) menu.open = false;
 });
 
-const viewer = document.querySelector('.viewer');
-const image = viewer.querySelector('img');
-const caption = viewer.querySelector('figcaption');
-const figure = viewer.querySelector('figure');
-let photos = [];
-let current = 0;
-let touchStart;
-
-function showPhoto(index) {
-  current = (index + photos.length) % photos.length;
-  const photo = photos[current];
-  image.src = photo.href;
-  image.alt = photo.querySelector('img')?.alt || photo.textContent;
-  const count = (current + 1) + ' / ' + photos.length;
-  caption.textContent = photo.querySelector('img') ? image.alt + ' · ' + count : count;
-}
-
-for (const link of document.querySelectorAll('.cover, .photo')) {
-  link.addEventListener('click', (event) => {
-    if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const group = link.dataset.gallery;
-    photos = group
-      ? [...document.getElementById(group + '-photos').content.querySelectorAll('a')]
-      : [...document.querySelectorAll('.photo')];
-    showPhoto(group ? 0 : photos.indexOf(link));
-    viewer.showModal();
-  });
-}
-
-viewer.querySelector('.close, .dismiss').addEventListener('click', () => viewer.close());
-viewer.querySelector('.previous').addEventListener('click', () => showPhoto(current - 1));
-viewer.querySelector('.next').addEventListener('click', () => showPhoto(current + 1));
-viewer.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    showPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
-  }
-});
-figure.addEventListener('pointerdown', (event) => {
-  touchStart = event.pointerType === 'touch' && event.isPrimary ? [event.clientX, event.clientY] : undefined;
-});
-figure.addEventListener('pointercancel', () => { touchStart = undefined; });
-figure.addEventListener('pointerup', (event) => {
-  if (!touchStart) return;
-  const x = event.clientX - touchStart[0];
-  const y = event.clientY - touchStart[1];
-  touchStart = undefined;
-  if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) showPhoto(current - Math.sign(x));
-});
-
-
 /* Featured landscape projects: gentle automatic rotation with manual controls. */
 const referenceHero = document.querySelector('.reference-hero');
 if (referenceHero) {
@@ -322,7 +270,7 @@ if (portfolio) {
   renderFilter();
 }
 
-/* Open a featured project in an immersive gallery without losing the home page. */
+/* Enlarge the selected photo within its dedicated project gallery. */
 const projectDialog = document.querySelector('.project-dialog');
 if (projectDialog) {
   const picture=projectDialog.querySelector('.modal-photo img');
@@ -395,8 +343,10 @@ if (projectDialog) {
     const queue=[];
     for(let distance=1;distance<count;distance++){
       const left=(count-distance)%count;
-      if(!queue.includes(distance))queue.push(distance);
-      if(!queue.includes(left))queue.push(left);
+      const right=(frame+distance)%count;
+      const back=(frame+left)%count;
+      if(!queue.includes(right))queue.push(right);
+      if(!queue.includes(back))queue.push(back);
     }
     let position=0;
     async function worker(){
@@ -448,23 +398,19 @@ if (projectDialog) {
     if(immediately||entry.ready){render();return;}
     entry.promise.then(render);
   }
-  for(const link of document.querySelectorAll('.project-slide, .portfolio-link')){
-    link.addEventListener('click',event=>{
+  const casePhotos = [...document.querySelectorAll('.editorial-frames .photo')];
+  for (const link of casePhotos) {
+    link.addEventListener('click', event => {
       if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.button!==0||!projectDialog.showModal)return;
-      const slug=link.getAttribute('href').replace('.html','');
-      const template=document.getElementById('project-gallery-'+slug);
-      if(!template)return;
-      const newGroup=[...template.content.querySelectorAll('a')];
-      if(!newGroup.length)return;
       event.preventDefault();
-      group=newGroup;
+      group=casePhotos;
       frameCache=new Map();
       const generation=++galleryGeneration;
       opener=link;
-      projectTitle=(link.querySelector('.portfolio-caption h3')?.textContent || link.querySelector('img').alt).trim();
+      projectTitle=(document.querySelector('.case h1')?.textContent || link.querySelector('img').alt).trim();
       projectDialog.setAttribute('aria-label', 'Фотографии проекта: '+projectTitle);
       modalSwipeTime=0;
-      select(0,true);
+      select(group.indexOf(link),true);
       projectDialog.showModal();
       updateDotsVisibility();
       requestAnimationFrame(()=>warmProject(generation));
