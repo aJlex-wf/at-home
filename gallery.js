@@ -143,7 +143,7 @@ if (referenceHero) {
   let transitionTimer;
   let autoplayTimer;
   let heroVisible = true;
-  const autoplayDelay = 6000;
+  const autoplayDelay = 4000;
   const canAutoplay = () => !reducedMotion.matches && !document.hidden &&
     heroVisible && !referenceHero.contains(document.activeElement) &&
     !document.querySelector('.mobile-menu[open], .viewer[open], .project-dialog[open]') &&
