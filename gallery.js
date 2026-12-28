@@ -144,7 +144,7 @@ figure.addEventListener('pointerup', (event) => {
 });
 
 
-/* Featured landscape projects. No autoplay: each frame remains available to look at. */
+/* Featured landscape projects: gentle automatic rotation with manual controls. */
 const referenceHero = document.querySelector('.reference-hero');
 if (referenceHero) {
   // Photo parallax: the image travels at 80% of page speed, while the
@@ -193,7 +193,22 @@ if (referenceHero) {
   let swipeTime = 0;
   let cleanup;
   let transitionTimer;
-  const show = (i, direction=0) => {
+  let autoplayTimer;
+  let heroVisible = true;
+  const autoplayDelay = 6000;
+  const canAutoplay = () => !reducedMotion.matches && !document.hidden &&
+    heroVisible && !referenceHero.contains(document.activeElement) &&
+    !document.querySelector('.mobile-menu[open], .viewer[open], .project-dialog[open]') &&
+    !header.matches(':focus-within') && !referenceHero.querySelector('.hero-arrow:hover');
+  const scheduleAutoplay = () => {
+    clearTimeout(autoplayTimer);
+    if (slides.length < 2) return;
+    autoplayTimer = setTimeout(() => {
+      if (canAutoplay()) show(active+1, 1, true);
+      else scheduleAutoplay();
+    }, autoplayDelay);
+  };
+  const show = (i, direction=0, automatic=false) => {
     if (cleanup) cleanup();
     const previousIndex=active;
     active = (i + slides.length) % slides.length;
@@ -220,7 +235,9 @@ if (referenceHero) {
       incoming.addEventListener('animationend',finish,{once:true});
       transitionTimer=setTimeout(finish,1500);
     }
-    status.textContent = slides[active].querySelector('.project-slide-title').textContent + ' · ' + (active+1) + ' / ' + slides.length;
+    status.setAttribute('aria-live', automatic ? 'off' : 'polite');
+    status.textContent = slides[active].querySelector('img').alt + ' · ' + (active+1) + ' / ' + slides.length;
+    scheduleAutoplay();
   };
   if (slides.length > 1) {
     // Only the image area reveals desktop arrows; header and window exits retract them.
@@ -236,6 +253,19 @@ if (referenceHero) {
     document.addEventListener('mouseleave', hideArrows);
     window.addEventListener('blur', hideArrows);
     previous.hidden = next.hidden = false;
+    const visibility = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting && entry.intersectionRatio >= .5;
+      scheduleAutoplay();
+    }, {threshold:[0,.5]});
+    visibility.observe(referenceHero);
+    document.addEventListener('visibilitychange', scheduleAutoplay);
+    reducedMotion.addEventListener('change',scheduleAutoplay);
+    referenceHero.addEventListener('focusin',scheduleAutoplay);
+    referenceHero.addEventListener('focusout',scheduleAutoplay);
+    menu?.addEventListener('toggle',scheduleAutoplay);
+    document.querySelectorAll('.project-dialog, .viewer').forEach(dialog=>{
+      dialog.addEventListener('close',scheduleAutoplay);
+    });
     previous.addEventListener('click', () => show(active-1,-1));
     next.addEventListener('click', () => show(active+1,1));
     document.addEventListener('keydown', (event) => {
@@ -431,7 +461,7 @@ if (projectDialog) {
       frameCache=new Map();
       const generation=++galleryGeneration;
       opener=link;
-      projectTitle=link.querySelector('.project-slide-title, .portfolio-caption h3').textContent.trim();
+      projectTitle=(link.querySelector('.portfolio-caption h3')?.textContent || link.querySelector('img').alt).trim();
       projectDialog.setAttribute('aria-label', 'Фотографии проекта: '+projectTitle);
       modalSwipeTime=0;
       select(0,true);
