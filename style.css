@@ -719,7 +719,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .carpet-copy .eyebrow,.contact-copy .eyebrow { letter-spacing:.18em; }
 .carpet-copy > p:not(.eyebrow), .contact-copy > p:not(.eyebrow) { font-size:14px; line-height:1.8; }
 .editorial-cta,.carpet-about { letter-spacing:.075em; font-size:11px; text-transform:uppercase; }
-.reference-case .case-header h1,.reference-case .case > h1,.reference-case .next-project h2 { font-weight:400; letter-spacing:.035em; }
+.reference-case .case-header h1,.reference-case .case > h1,.reference-case .next-project h2 { font-weight:400; letter-spacing:normal; }
 .reference-case .case { padding-top:clamp(40px,6vw,96px); }
 .reference-case .case-header .label { font-weight:400; }
 @media(max-width:850px) {
