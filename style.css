@@ -702,8 +702,8 @@ body:has(.viewer[open]) { overflow: hidden; }
 .hero-arrow { background:radial-gradient(ellipse at center,#201b1652,transparent 71%); }
 .portfolio { --edge:clamp(22px,5.4vw,92px); padding-block:clamp(72px,9vw,140px); }
 .portfolio-heading { margin-bottom:clamp(38px,5.8vw,85px); }
-.portfolio-heading h1 { font-size:clamp(18px,1.65vw,25px); letter-spacing:.3em; font-weight:500; margin-bottom:26px; }
-.portfolio-filters a { font-size:11px; letter-spacing:.045em; }
+.portfolio-heading h1 { font-size:clamp(22px,2.1vw,32px); letter-spacing:.3em; font-weight:500; margin-bottom:26px; }
+.portfolio-filters a { font-size:14px; letter-spacing:.045em; }
 .portfolio-grid, .portfolio-grid:has(.portfolio-wide + .portfolio-wide) { grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(52px,6.6vw,104px) clamp(13px,1.65vw,25px); }
 .portfolio-grid .portfolio-wide { grid-column:span 2; }
 .portfolio-grid:has(.portfolio-wide + .portfolio-wide) .portfolio-project:not(.portfolio-wide) { grid-column:span 1; }
@@ -1137,7 +1137,7 @@ body:has(.project-dialog[open]) { overflow:hidden; }
     font-size:clamp(21px,5.8vw,27px); line-height:1.16;
   }
   .portfolio-filters { gap:8px clamp(8px,2.7vw,16px); }
-  .portfolio-filters a { font-size:clamp(12.5px,3.55vw,15px); line-height:1.5; }
+  .portfolio-filters a { font-size:clamp(13.5px,3.8vw,16px); line-height:1.5; }
 }
 .project-dialog :is(.modal-previous,.modal-next) {
   width:48px; height:48px; border-radius:50%;
