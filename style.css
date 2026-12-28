@@ -638,9 +638,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .portfolio-caption { display:flex; justify-content:space-between; gap:10px; align-items:start; padding-top:16px; }
 .portfolio-caption h3 { font-family:var(--serif); font-size:clamp(20px,2vw,29px); font-weight:500; line-height:1.15; }
 .portfolio-caption p { margin-top:5px; color:var(--muted); font-size:11px; }
-.portfolio-caption > span { font-size:18px; line-height:1.3; color:var(--muted); transition:transform .25s ease; }
 .portfolio-link:hover .portfolio-image img { transform:scale(1.025); }
-.portfolio-link:hover .portfolio-caption > span { transform:translate(2px,-2px); }
 .carpet-collection { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:center; gap:clamp(26px,6vw,95px); padding-block:clamp(48px,7vw,100px); background:var(--paper-shade); }
 .carpet-image { display:block; overflow:hidden; aspect-ratio:1.65; }
 .carpet-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
@@ -714,8 +712,6 @@ body:has(.viewer[open]) { overflow: hidden; }
 .portfolio-caption { padding-top:19px; gap:9px; }
 .portfolio-caption h3 { font-family:var(--serif); font-size:clamp(15px,1.27vw,19px); letter-spacing:.125em; text-transform:uppercase; line-height:1.45; font-weight:500; }
 .portfolio-caption p { font-size:10px; text-transform:uppercase; letter-spacing:.09em; line-height:1.55; margin-top:11px; }
-.portfolio-caption > span { font-size:15px; color:var(--muted); line-height:1.6; }
-@media(hover:hover) { .portfolio-caption > span { opacity:.55; } .portfolio-link:hover .portfolio-caption > span,.portfolio-link:focus-visible .portfolio-caption > span { opacity:1; } }
 .portfolio[data-active-filter="residential"] .portfolio-grid,.portfolio[data-active-filter="commercial"] .portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
 .portfolio[data-active-filter] .portfolio-grid .portfolio-wide { grid-column:span 1; }
 .carpet-collection { padding-block:clamp(70px,8.5vw,132px); gap:clamp(35px,6.7vw,102px); }

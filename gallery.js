@@ -291,6 +291,7 @@ if (projectDialog) {
     counter.textContent=format(frame+1)+' / '+format(group.length);
     function render() {
       if(seq!==request)return;
+      if(group[target].dataset.aspect)projectDialog.style.setProperty('--gallery-aspect',group[target].dataset.aspect);
       picture.src=group[target].href;
       picture.alt=projectTitle+' · '+(target+1);
       picture.style.opacity='1';
@@ -302,17 +303,18 @@ if (projectDialog) {
     preload.onload=render;preload.onerror=render;preload.src=group[target].href;
     if(preload.complete)render();
   }
-  for(const slide of document.querySelectorAll('.project-slide')){
-    slide.addEventListener('click',event=>{
+  for(const link of document.querySelectorAll('.project-slide, .portfolio-link')){
+    link.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.button!==0||!projectDialog.showModal)return;
-      const slug=slide.getAttribute('href').replace('.html','');
-      const template=document.getElementById('hero-gallery-'+slug);
+      const slug=link.getAttribute('href').replace('.html','');
+      const template=document.getElementById('project-gallery-'+slug);
       if(!template)return;
+      const newGroup=[...template.content.querySelectorAll('a')];
+      if(!newGroup.length)return;
       event.preventDefault();
-      group=[...template.content.querySelectorAll('a')];
-      if(!group.length)return;
-      opener=slide;
-      projectTitle=slide.querySelector('.project-slide-title').textContent;
+      group=newGroup;
+      opener=link;
+      projectTitle=link.querySelector('.project-slide-title, .portfolio-caption h3').textContent.trim();
       projectDialog.setAttribute('aria-label', 'Фотографии проекта: '+projectTitle);
       modalSwipeTime=0;
       select(0,true);
