@@ -1128,3 +1128,42 @@ body:has(.project-dialog[open]) { overflow:hidden; }
   .reference-home .mobile-menu summary span::before,
   .reference-home .mobile-menu summary span::after { transition:none; }
 }
+/* More readable mobile labels and discreet, consistent gallery controls. */
+@media (max-width:680px) {
+  .reference-hero .project-caption {
+    width:min(100%,520px); height:auto; min-height:clamp(100px,16vh,135px);
+    padding:16px 24px;
+  }
+  .reference-hero .project-caption .project-slide-title {
+    font-size:clamp(21px,5.8vw,27px); line-height:1.16;
+  }
+  .portfolio-filters { gap:8px clamp(8px,2.7vw,16px); }
+  .portfolio-filters a { font-size:clamp(12.5px,3.55vw,15px); line-height:1.5; }
+}
+.project-dialog :is(.modal-previous,.modal-next) {
+  width:48px; height:48px; border-radius:50%;
+  background:rgba(55,47,38,.72); border:1px solid rgba(255,253,246,.35);
+  color:#fffdf6;
+  transition:background-color .18s ease;
+}
+.project-dialog :is(.modal-previous,.modal-next) svg {
+  width:25px; height:25px; filter:none;
+}
+.project-dialog :is(.modal-previous,.modal-next):focus-visible {
+  outline:2px solid #fffdf6; outline-offset:3px;
+}
+@media(hover:hover) {
+  .project-dialog :is(.modal-previous,.modal-next):hover {
+    opacity:1; background:rgba(55,47,38,.9);
+  }
+}
+.project-dialog .modal-dots { --dot-step:18px; flex-wrap:nowrap; }
+@media(max-width:680px) {
+  .project-dialog :is(.modal-previous,.modal-next) { width:44px; height:44px; }
+  .project-dialog .modal-previous { left:9px; }
+  .project-dialog .modal-next { right:9px; }
+  .project-dialog .modal-dots { --dot-step:20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .project-dialog :is(.modal-previous,.modal-next) { transition:none; }
+}

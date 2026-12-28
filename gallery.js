@@ -293,6 +293,20 @@ if (projectDialog) {
   let request=0;
   let galleryGeneration=0, frameCache=new Map();
   const format=n=>String(n).padStart(2,'0');
+  // Keep the complete pagination only while it fits on one line. The modal
+  // changes size with the photograph, so check both its width and the viewport.
+  function updateDotsVisibility() {
+    if(!dots||!projectDialog.open)return;
+    const mobile=matchMedia('(max-width:680px)').matches;
+    const limit=Math.min(projectDialog.clientWidth-16,mobile?260:Infinity);
+    const step=parseFloat(getComputedStyle(dots).getPropertyValue('--dot-step'))||(mobile?20:18);
+    const hide=group.length<2||group.length*step>limit;
+    if(hide&&dots.contains(document.activeElement))next.focus({preventScroll:true});
+    dots.hidden=hide;
+  }
+  const gallerySizeObserver=new ResizeObserver(updateDotsVisibility);
+  gallerySizeObserver.observe(projectDialog);
+  window.addEventListener('resize',updateDotsVisibility,{passive:true});
 
   // Retain already downloaded images for the open gallery. A direct click can
   // promote a background request instead of issuing a second image request.
@@ -406,6 +420,7 @@ if (projectDialog) {
       modalSwipeTime=0;
       select(0,true);
       projectDialog.showModal();
+      updateDotsVisibility();
       requestAnimationFrame(()=>warmProject(generation));
     });
   }
