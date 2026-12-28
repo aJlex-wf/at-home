@@ -300,7 +300,7 @@ if (projectDialog) {
   const picture=projectDialog.querySelector('.modal-photo img');
   watchPhotoSkeleton(picture);
   picture.addEventListener('load',()=>{
-    if(picture.naturalWidth&&picture.naturalHeight)
+    if(!projectDialog.classList.contains('is-closing')&&picture.naturalWidth&&picture.naturalHeight)
       projectDialog.style.setProperty('--gallery-aspect',String(picture.naturalWidth/picture.naturalHeight));
   });
   const counter=projectDialog.querySelector('.modal-count');
@@ -311,6 +311,8 @@ if (projectDialog) {
   let group=[], frame=0, opener=null, gesture, projectTitle='', modalSwipeTime=0;
   let request=0;
   let galleryGeneration=0, frameCache=new Map();
+  let closeTimer=0;
+  const closing=()=>projectDialog.classList.contains('is-closing');
   const format=n=>String(n).padStart(2,'0');
   // Show dots only on desktop, when the complete pagination fits one line. The modal
   // changes size with the photograph, so check both its width and the viewport.
@@ -385,7 +387,7 @@ if (projectDialog) {
   }
 
   function select(index, immediately=false) {
-    if(!group.length)return;
+    if(!group.length||closing())return;
     const target=(index+group.length)%group.length;
     const seq=++request;
     frame=target;
@@ -429,6 +431,7 @@ if (projectDialog) {
     link.addEventListener('click', event => {
       if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.button!==0||!projectDialog.showModal)return;
       event.preventDefault();
+      if(projectDialog.open)return;
       group=casePhotos;
       frameCache=new Map();
       const generation=++galleryGeneration;
@@ -448,9 +451,33 @@ if (projectDialog) {
   });
   prev.addEventListener('click',()=>select(frame-1));
   next.addEventListener('click',()=>select(frame+1));
-  close.addEventListener('click',()=>projectDialog.close());
-  projectDialog.addEventListener('click',e=>{if(Date.now()-modalSwipeTime>350 && (e.target===projectDialog||e.target.matches('.project-dialog-stage,.modal-photo')))projectDialog.close();});
+  // Keep the native dialog in the top layer and the page locked throughout the exit.
+  // Stop pending frame swaps immediately, but retain the picture until the fade ends.
+  function finishClose() {
+    clearTimeout(closeTimer);
+    closeTimer=0;
+    if(projectDialog.open)projectDialog.close();
+  }
+  function requestClose() {
+    if(!projectDialog.open||closing())return;
+    if(reducedMotion.matches){finishClose();return;}
+    request++;
+    galleryGeneration++;
+    gesture=undefined;
+    projectDialog.classList.add('is-closing');
+    // Allow slower frames to complete the CSS animation; this is only a safety net.
+    closeTimer=setTimeout(finishClose,800);
+  }
+  projectDialog.addEventListener('animationend',e=>{
+    if(closing()&&e.target===projectDialog&&e.animationName==='gallery-dialog-out')finishClose();
+  });
+  close.addEventListener('click',requestClose);
+  projectDialog.addEventListener('cancel',e=>{e.preventDefault();requestClose();});
+  projectDialog.addEventListener('click',e=>{if(Date.now()-modalSwipeTime>350 && (e.target===projectDialog||e.target.matches('.project-dialog-stage,.modal-photo')))requestClose();});
   projectDialog.addEventListener('close',()=>{
+    clearTimeout(closeTimer);
+    closeTimer=0;
+    projectDialog.classList.remove('is-closing');
     request++;
     galleryGeneration++;
     frameCache.clear();

@@ -1282,3 +1282,22 @@ html.lenis.lenis-stopped:has(.project-dialog[open]) { overflow:hidden; }
   }
 }
 .reference-home:has(.reference-hero .project-slide:not([hidden]).is-photo-loading) .at-home-header.site-header:not(.is-scrolled) {color:var(--ink);}
+
+/* A restrained reverse of the gallery entrance. The native dialog remains open
+   until the complete photo and backdrop fade has finished. */
+@media(prefers-reduced-motion:no-preference) {
+  .project-dialog[open].is-closing {
+    animation:gallery-dialog-out .36s cubic-bezier(.4,0,.25,1) both;
+  }
+  .project-dialog[open].is-closing::backdrop {
+    animation:gallery-backdrop-out .36s ease-in-out both;
+  }
+}
+@keyframes gallery-dialog-out {
+  from {opacity:1; transform:none;}
+  to {opacity:0; transform:translateY(7px) scale(.96);}
+}
+@keyframes gallery-backdrop-out {
+  from {background:rgba(72,63,52,.32); -webkit-backdrop-filter:blur(11px); backdrop-filter:blur(11px);}
+  to {background:rgba(72,63,52,0); -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px);}
+}
