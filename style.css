@@ -1167,3 +1167,17 @@ body:has(.project-dialog[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:reduce) {
   .project-dialog :is(.modal-previous,.modal-next) { transition:none; }
 }
+/* Desktop: clean white chevrons, large invisible click targets. */
+@media (min-width:851px) and (hover:hover), (min-width:851px) and (pointer:fine) {
+  .project-dialog :is(.modal-previous,.modal-next) {
+    width:52px; height:52px; border:0; border-radius:0;
+    background:transparent; transition:opacity .2s ease;
+  }
+  .project-dialog :is(.modal-previous,.modal-next) svg {
+    width:27px; height:27px; filter:drop-shadow(0 1px 3px #000b) drop-shadow(0 0 1px #0009);
+  }
+  .project-dialog :is(.modal-previous,.modal-next):hover { background:transparent; opacity:.72; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .project-dialog :is(.modal-previous,.modal-next) { transition:none; }
+}
