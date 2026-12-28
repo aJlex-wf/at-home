@@ -1013,20 +1013,35 @@ body:has(.project-dialog[open]) { overflow:hidden; }
   .portfolio[data-active-filter] .portfolio-grid .portfolio-image { aspect-ratio:4/3; }
 }
 
-/* One quiet pagination dot per photograph, within the image bounds. */
+/* Compact, clickable photo pagination inside the image. */
 .project-dialog .modal-dots {
-  position:absolute; z-index:1; bottom:clamp(10px,2.1vh,18px); left:50%;
+  position:absolute; z-index:2; bottom:clamp(5px,1.15vh,10px); left:50%;
   transform:translateX(-50%); display:flex; flex-wrap:wrap; justify-content:center;
-  gap:5px; width:max-content; max-width:calc(100% - 24px);
-  pointer-events:none;
+  gap:0; width:max-content; max-width:calc(100% - 16px);
 }
-.project-dialog .modal-dots span {
-  display:block; flex:0 0 6px; width:6px; height:6px; border-radius:50%;
-  border:1px solid rgba(255,253,246,.92); background:rgba(36,31,27,.24);
+.project-dialog .modal-dots button {
+  position:relative; flex:0 0 18px; width:18px; height:24px;
+  opacity:1; outline-offset:-2px; border-radius:4px; -webkit-tap-highlight-color:transparent;
+}
+.project-dialog .modal-dots button::before {
+  content:""; display:block; box-sizing:border-box; width:9px; height:9px; border-radius:50%;
+  border:1px solid rgba(255,253,246,.94); background:rgba(36,31,27,.24);
   box-shadow:0 1px 3px rgba(0,0,0,.52);
 }
-.project-dialog .modal-dots span.is-current { background:#fffdf6; border-color:#fffdf6; }
-@media(max-width:680px) { .project-dialog .modal-dots { gap:4px; } }
+.project-dialog .modal-dots button.is-current::before {
+  background:#fffdf6; border-color:#fffdf6;
+}
+.project-dialog .modal-dots button:focus-visible { outline:1px solid #fffdf6; }
+@media(hover:hover) {
+  .project-dialog .modal-dots button:hover { opacity:1; }
+  .project-dialog .modal-dots button:hover::before { background:rgba(255,253,246,.65); }
+  .project-dialog .modal-dots button.is-current:hover::before { background:#fffdf6; }
+}
+@media(max-width:680px) {
+  .project-dialog .modal-dots { max-width:min(calc(100% - 16px),260px); }
+  .project-dialog .modal-dots button { flex-basis:20px; width:20px; height:24px; }
+}
+.project-dialog[open] .modal-dots button { animation:none; }
 @media(prefers-reduced-motion:no-preference) {
   .project-dialog[open] .modal-dots { animation:gallery-controls-in .28s ease-out .14s backwards; }
 }

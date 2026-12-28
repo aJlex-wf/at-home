@@ -293,10 +293,24 @@ if (projectDialog) {
     function render() {
       if(seq!==request)return;
       if(dots){
+        const focusWithin=dots.contains(document.activeElement);
         if(dots.children.length!==group.length){
-          dots.replaceChildren(...group.map(()=>document.createElement('span')));
+          dots.replaceChildren(...group.map((_,i)=>{
+            const dot=document.createElement('button');
+            dot.type='button';
+            dot.dataset.frame=String(i);
+            dot.setAttribute('aria-label','Фотография '+(i+1)+' из '+group.length);
+            return dot;
+          }));
         }
-        [...dots.children].forEach((dot,i)=>dot.classList.toggle('is-current',i===target));
+        [...dots.children].forEach((dot,i)=>{
+          const current=i===target;
+          dot.classList.toggle('is-current',current);
+          dot.tabIndex=current?0:-1;
+          if(current)dot.setAttribute('aria-current','true');
+          else dot.removeAttribute('aria-current');
+        });
+        if(focusWithin)dots.children[target].focus({preventScroll:true});
       }
       if(group[target].dataset.aspect)projectDialog.style.setProperty('--gallery-aspect',group[target].dataset.aspect);
       picture.src=group[target].href;
@@ -328,6 +342,10 @@ if (projectDialog) {
       projectDialog.showModal();
     });
   }
+  dots?.addEventListener('click',event=>{
+    const dot=event.target.closest('button[data-frame]');
+    if(dot && Number(dot.dataset.frame)!==frame)select(Number(dot.dataset.frame));
+  });
   prev.addEventListener('click',()=>select(frame-1));
   next.addEventListener('click',()=>select(frame+1));
   close.addEventListener('click',()=>projectDialog.close());
